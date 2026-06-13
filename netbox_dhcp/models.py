@@ -1,0 +1,104 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""DHCP server model: a scope (pool) served by a device, its static reservations, and options."""
+from ipaddress import ip_address
+from django.core.exceptions import ValidationError
+from django.db import models
+from django.urls import reverse
+from netbox.models import NetBoxModel
+from .choices import DHCPBackendChoices
+
+
+class DHCPScope(NetBoxModel):
+    """A DHCP pool served by a device on one interface/subnet."""
+
+    device = models.ForeignKey(
+        "dcim.Device", on_delete=models.CASCADE, related_name="dhcp_scopes",
+        help_text="The device serving this scope (the DHCP server).",
+    )
+    name = models.CharField(max_length=128, help_text="Scope label (often the interface/subnet name).")
+    interface_name = models.CharField(
+        max_length=128, blank=True, help_text="Server interface token (e.g. OPNsense HOME_HOSTS)."
+    )
+    prefix = models.ForeignKey(
+        "ipam.Prefix", on_delete=models.SET_NULL, null=True, blank=True, related_name="dhcp_scopes",
+        help_text="The subnet this scope serves.",
+    )
+    range_start = models.GenericIPAddressField(help_text="First address of the pool.")
+    range_end = models.GenericIPAddressField(help_text="Last address of the pool.")
+    gateway = models.GenericIPAddressField(null=True, blank=True, help_text="Gateway offered to clients.")
+    dns_servers = models.CharField(max_length=255, blank=True, help_text="Comma-separated DNS servers.")
+    domain_name = models.CharField(max_length=255, blank=True)
+    default_lease_time = models.PositiveIntegerField(null=True, blank=True, help_text="Seconds.")
+    max_lease_time = models.PositiveIntegerField(null=True, blank=True, help_text="Seconds.")
+    backend = models.CharField(max_length=16, choices=DHCPBackendChoices, blank=True)
+    enabled = models.BooleanField(default=True)
+    description = models.CharField(max_length=200, blank=True)
+
+    class Meta:
+        ordering = ["device", "name"]
+        verbose_name = "DHCP Scope"
+        constraints = [
+            models.UniqueConstraint(fields=["device", "name"], name="netbox_dhcp_scope_unique_device_name"),
+        ]
+
+    def __str__(self):
+        return f"{self.device}: {self.name}"
+
+    def get_absolute_url(self):
+        return reverse("plugins:netbox_dhcp:dhcpscope", args=[self.pk])
+
+    def clean(self):
+        super().clean()
+        if self.range_start and self.range_end:
+            try:
+                start, end = ip_address(self.range_start), ip_address(self.range_end)
+            except ValueError:
+                return
+            if start.version != end.version:
+                raise ValidationError({"range_end": "Range start and end must be the same IP version."})
+            if end < start:
+                raise ValidationError({"range_end": "range_end must be greater than or equal to range_start."})
+
+
+class DHCPReservation(NetBoxModel):
+    """A static MAC->IP reservation within a scope."""
+
+    scope = models.ForeignKey(DHCPScope, on_delete=models.CASCADE, related_name="reservations")
+    mac_address = models.CharField(max_length=17, help_text="Client MAC (aa:bb:cc:dd:ee:ff).")
+    ip_address = models.GenericIPAddressField()
+    hostname = models.CharField(max_length=128, blank=True)
+    description = models.CharField(max_length=200, blank=True)
+
+    class Meta:
+        ordering = ["scope", "ip_address"]
+        verbose_name = "DHCP Reservation"
+        constraints = [
+            models.UniqueConstraint(fields=["scope", "mac_address"], name="netbox_dhcp_reservation_unique_scope_mac"),
+        ]
+
+    def __str__(self):
+        return f"{self.mac_address} -> {self.ip_address}"
+
+    def get_absolute_url(self):
+        return reverse("plugins:netbox_dhcp:dhcpreservation", args=[self.pk])
+
+
+class DHCPOption(NetBoxModel):
+    """A DHCP option set on a scope (option number -> value)."""
+
+    scope = models.ForeignKey(DHCPScope, on_delete=models.CASCADE, related_name="options")
+    number = models.PositiveSmallIntegerField(help_text="DHCP option code (1-254).")
+    value = models.CharField(max_length=255)
+
+    class Meta:
+        ordering = ["scope", "number"]
+        verbose_name = "DHCP Option"
+        constraints = [
+            models.UniqueConstraint(fields=["scope", "number"], name="netbox_dhcp_option_unique_scope_number"),
+        ]
+
+    def __str__(self):
+        return f"option {self.number}"
+
+    def get_absolute_url(self):
+        return reverse("plugins:netbox_dhcp:dhcpoption", args=[self.pk])

@@ -1,0 +1,45 @@
+{% extends 'generic/object.html' %}
+{% load helpers %}
+{% block content %}
+<div class="row">
+  <div class="col col-md-6">
+    <div class="card">
+      <h2 class="card-header">Scope</h2>
+      <table class="table table-hover attr-table">
+        <tr><th scope="row">Device</th><td>{{ object.device|linkify }}</td></tr>
+        <tr><th scope="row">Name</th><td>{{ object.name }}</td></tr>
+        <tr><th scope="row">Interface</th><td>{{ object.interface_name|placeholder }}</td></tr>
+        <tr><th scope="row">Prefix</th><td>{{ object.prefix|linkify|placeholder }}</td></tr>
+        <tr><th scope="row">Enabled</th><td>{% checkmark object.enabled %}</td></tr>
+        <tr><th scope="row">Backend</th><td>{{ object.get_backend_display|placeholder }}</td></tr>
+        <tr><th scope="row">Description</th><td>{{ object.description|placeholder }}</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2 class="card-header">Pool</h2>
+      <table class="table table-hover attr-table">
+        <tr><th scope="row">Range start</th><td>{{ object.range_start }}</td></tr>
+        <tr><th scope="row">Range end</th><td>{{ object.range_end }}</td></tr>
+        <tr><th scope="row">Gateway</th><td>{{ object.gateway|placeholder }}</td></tr>
+        <tr><th scope="row">DNS servers</th><td>{{ object.dns_servers|placeholder }}</td></tr>
+        <tr><th scope="row">Domain</th><td>{{ object.domain_name|placeholder }}</td></tr>
+        <tr><th scope="row">Lease (default / max)</th><td>{{ object.default_lease_time|placeholder }} / {{ object.max_lease_time|placeholder }}</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="col col-md-6">
+    <div class="card">
+      <h2 class="card-header">Reservations</h2>
+      <table class="table table-hover attr-table">
+        {% for r in object.reservations.all %}
+        <tr><td>{{ r.mac_address }}</td><td>{{ r.ip_address }}</td><td>{{ r.hostname|placeholder }}</td></tr>
+        {% empty %}
+        <tr><td colspan="3" class="text-muted">No reservations</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+    {% include 'inc/panels/tags.html' %}
+    {% include 'inc/panels/custom_fields.html' %}
+  </div>
+</div>
+{% endblock %}
