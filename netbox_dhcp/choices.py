@@ -16,3 +16,18 @@ class DHCPBackendChoices(ChoiceSet):
         (DNSMASQ, "dnsmasq"),
         (OTHER, "Other"),
     ]
+
+
+class DHCPv6PeerRoleChoices(ChoiceSet):
+    """The HA role a DHCPv6 control-plane peer plays for a device."""
+
+    PRIMARY = "primary"
+    SECONDARY = "secondary"
+    STANDBY = "standby"
+    BACKUP = "backup"
+    CHOICES = [
+        (PRIMARY, "Primary"),
+        (SECONDARY, "Secondary"),
+        (STANDBY, "Standby"),
+        (BACKUP, "Backup"),
+    ]

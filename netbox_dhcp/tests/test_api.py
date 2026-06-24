@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """REST API CRUD tests against a real DB + real API client (no mocks)."""
 from utilities.testing import APIViewTestCases, create_test_device
-from netbox_dhcp.models import DHCPOption, DHCPReservation, DHCPScope
+from netbox_dhcp.models import (
+    DHCPOption, DHCPReservation, DHCPScope,
+    DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
+)
 
 
 class _CRUD(
@@ -73,4 +76,86 @@ class DHCPOptionAPITest(_CRUD):
             {"scope": scope.pk, "number": 42, "value": "192.168.5.2"},
             {"scope": scope.pk, "number": 66, "value": "tftp.lab"},
             {"scope": scope.pk, "number": 67, "value": "pxelinux.0"},
+        ]
+
+
+class DHCPv6SubnetAPITest(_CRUD):
+    model = DHCPv6Subnet
+    brief_fields = ["device", "display", "id", "name", "url"]
+    bulk_update_data = {"enabled": False}
+
+    @classmethod
+    def setUpTestData(cls):
+        device = create_test_device("dhcp1")
+        DHCPv6Subnet.objects.bulk_create([
+            DHCPv6Subnet(device=device, name="A6"),
+            DHCPv6Subnet(device=device, name="B6"),
+            DHCPv6Subnet(device=device, name="C6"),
+        ])
+        cls.create_data = [
+            {"device": device.pk, "name": "D6"},
+            {"device": device.pk, "name": "E6", "dns_servers": "fd00::1"},
+            {"device": device.pk, "name": "F6", "interface_name": "HOME_HOSTS", "enabled": False},
+        ]
+
+
+class DHCPv6ReservationAPITest(_CRUD):
+    model = DHCPv6Reservation
+    brief_fields = ["display", "duid", "id", "ip_address", "url"]
+    bulk_update_data = {"hostname": "bulk"}
+
+    @classmethod
+    def setUpTestData(cls):
+        d = create_test_device("dhcp1")
+        subnet = DHCPv6Subnet.objects.create(device=d, name="A6")
+        DHCPv6Reservation.objects.bulk_create([
+            DHCPv6Reservation(subnet=subnet, duid="00:01:aa:01", ip_address="fd00:92:d::11"),
+            DHCPv6Reservation(subnet=subnet, duid="00:01:aa:02", ip_address="fd00:92:d::12"),
+            DHCPv6Reservation(subnet=subnet, duid="00:01:aa:03", ip_address="fd00:92:d::13"),
+        ])
+        cls.create_data = [
+            {"subnet": subnet.pk, "duid": "00:01:bb:01", "ip_address": "fd00:92:d::21"},
+            {"subnet": subnet.pk, "duid": "00:01:bb:02", "ip_address": "fd00:92:d::22", "hostname": "h2"},
+            {"subnet": subnet.pk, "duid": "00:01:bb:03", "ip_address": "fd00:92:d::23"},
+        ]
+
+
+class DHCPv6PDPoolAPITest(_CRUD):
+    model = DHCPv6PDPool
+    brief_fields = ["delegated_len", "display", "id", "prefix", "url"]
+    bulk_update_data = {"delegated_len": 60}
+
+    @classmethod
+    def setUpTestData(cls):
+        d = create_test_device("dhcp1")
+        subnet = DHCPv6Subnet.objects.create(device=d, name="A6")
+        DHCPv6PDPool.objects.bulk_create([
+            DHCPv6PDPool(subnet=subnet, prefix="fd00:92:d::/56", prefix_len=56, delegated_len=64),
+            DHCPv6PDPool(subnet=subnet, prefix="fd00:92:e::/56", prefix_len=56, delegated_len=64),
+            DHCPv6PDPool(subnet=subnet, prefix="fd00:92:f::/56", prefix_len=56, delegated_len=64),
+        ])
+        cls.create_data = [
+            {"subnet": subnet.pk, "prefix": "fd00:93:a::/56", "prefix_len": 56, "delegated_len": 64},
+            {"subnet": subnet.pk, "prefix": "fd00:93:b::/56", "prefix_len": 56, "delegated_len": 60},
+            {"subnet": subnet.pk, "prefix": "fd00:93:c::/48", "prefix_len": 48, "delegated_len": 56},
+        ]
+
+
+class DHCPv6PeerAPITest(_CRUD):
+    model = DHCPv6Peer
+    brief_fields = ["device", "display", "id", "name", "url"]
+    bulk_update_data = {"role": "backup"}
+
+    @classmethod
+    def setUpTestData(cls):
+        device = create_test_device("dhcp1")
+        DHCPv6Peer.objects.bulk_create([
+            DHCPv6Peer(device=device, name="ha1", url="https://[fd00::1]:8000/"),
+            DHCPv6Peer(device=device, name="ha2", url="https://[fd00::2]:8000/", role="secondary"),
+            DHCPv6Peer(device=device, name="ha3", url="https://[fd00::3]:8000/", role="standby"),
+        ])
+        cls.create_data = [
+            {"device": device.pk, "name": "ha4", "peer_url": "https://[fd00::4]:8000/"},
+            {"device": device.pk, "name": "ha5", "peer_url": "https://[fd00::5]:8000/", "role": "secondary"},
+            {"device": device.pk, "name": "ha6", "peer_url": "https://[fd00::6]:8000/", "role": "backup"},
         ]

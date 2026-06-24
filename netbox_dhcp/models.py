@@ -5,7 +5,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.urls import reverse
 from netbox.models import NetBoxModel
-from .choices import DHCPBackendChoices
+from .choices import DHCPBackendChoices, DHCPv6PeerRoleChoices
 
 
 class DHCPScope(NetBoxModel):
@@ -102,3 +102,105 @@ class DHCPOption(NetBoxModel):
 
     def get_absolute_url(self):
         return reverse("plugins:netbox_dhcp:dhcpoption", args=[self.pk])
+
+
+class DHCPv6Subnet(NetBoxModel):
+    """A DHCPv6 subnet served by a device on one interface/prefix (the v6 parent)."""
+
+    device = models.ForeignKey(
+        "dcim.Device", on_delete=models.CASCADE, related_name="dhcpv6_subnets",
+        help_text="The device serving this v6 subnet (the DHCPv6 server).",
+    )
+    name = models.CharField(max_length=100, help_text="Subnet label (often the interface/prefix name).")
+    prefix = models.ForeignKey(
+        "ipam.Prefix", on_delete=models.PROTECT, null=True, blank=True, related_name="+",
+        help_text="The IPv6 prefix this subnet serves.",
+    )
+    interface_name = models.CharField(
+        max_length=64, blank=True, help_text="Server interface token (e.g. OPNsense HOME_HOSTS)."
+    )
+    pools = models.TextField(blank=True, help_text="One start-end range per line.")
+    dns_servers = models.CharField(max_length=255, blank=True, help_text="Comma-separated DNS servers.")
+    domain_search = models.CharField(max_length=255, blank=True, help_text="Comma-separated domain search list.")
+    enabled = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["device", "name"]
+        verbose_name = "DHCPv6 Subnet"
+        constraints = [
+            models.UniqueConstraint(fields=["device", "name"], name="netbox_dhcp_v6subnet_unique_device_name"),
+        ]
+
+    def __str__(self):
+        return f"{self.device}: {self.name}"
+
+    def get_absolute_url(self):
+        return reverse("plugins:netbox_dhcp:dhcpv6subnet", args=[self.pk])
+
+
+class DHCPv6Reservation(NetBoxModel):
+    """A static DUID->IPv6 reservation within a v6 subnet."""
+
+    subnet = models.ForeignKey(DHCPv6Subnet, on_delete=models.CASCADE, related_name="reservations")
+    duid = models.CharField(max_length=130, help_text="Client DUID.")
+    ip_address = models.GenericIPAddressField(protocol="IPv6")
+    hostname = models.CharField(max_length=255, blank=True)
+    description = models.CharField(max_length=200, blank=True)
+
+    class Meta:
+        ordering = ["subnet", "duid"]
+        verbose_name = "DHCPv6 Reservation"
+        constraints = [
+            models.UniqueConstraint(fields=["subnet", "duid"], name="netbox_dhcp_v6reservation_unique_subnet_duid"),
+        ]
+
+    def __str__(self):
+        return f"{self.duid} -> {self.ip_address}"
+
+    def get_absolute_url(self):
+        return reverse("plugins:netbox_dhcp:dhcpv6reservation", args=[self.pk])
+
+
+class DHCPv6PDPool(NetBoxModel):
+    """A prefix-delegation pool within a v6 subnet."""
+
+    subnet = models.ForeignKey(DHCPv6Subnet, on_delete=models.CASCADE, related_name="pd_pools")
+    prefix = models.CharField(max_length=64, help_text="Delegation pool prefix, e.g. fd00:92:d::/56.")
+    prefix_len = models.PositiveSmallIntegerField(help_text="Length of the delegation pool prefix.")
+    delegated_len = models.PositiveSmallIntegerField(help_text="Length of each delegated prefix.")
+    description = models.CharField(max_length=200, blank=True)
+
+    class Meta:
+        ordering = ["subnet", "prefix"]
+        verbose_name = "DHCPv6 PD Pool"
+
+    def __str__(self):
+        return f"{self.prefix} ({self.delegated_len})"
+
+    def get_absolute_url(self):
+        return reverse("plugins:netbox_dhcp:dhcpv6pdpool", args=[self.pk])
+
+
+class DHCPv6Peer(NetBoxModel):
+    """A DHCPv6 HA control-plane peer for a device."""
+
+    device = models.ForeignKey(
+        "dcim.Device", on_delete=models.CASCADE, related_name="dhcpv6_peers",
+        help_text="The device this control-plane peer belongs to.",
+    )
+    name = models.CharField(max_length=100)
+    url = models.CharField(max_length=255, help_text="Control-channel URL of the peer.")
+    role = models.CharField(max_length=16, choices=DHCPv6PeerRoleChoices, default=DHCPv6PeerRoleChoices.PRIMARY)
+
+    class Meta:
+        ordering = ["device", "name"]
+        verbose_name = "DHCPv6 Peer"
+        constraints = [
+            models.UniqueConstraint(fields=["device", "name"], name="netbox_dhcp_v6peer_unique_device_name"),
+        ]
+
+    def __str__(self):
+        return f"{self.device}: {self.name}"
+
+    def get_absolute_url(self):
+        return reverse("plugins:netbox_dhcp:dhcpv6peer", args=[self.pk])

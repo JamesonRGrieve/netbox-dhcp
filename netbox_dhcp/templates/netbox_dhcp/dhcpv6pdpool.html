@@ -1,0 +1,22 @@
+{% extends 'generic/object.html' %}
+{% load helpers %}
+{% block content %}
+<div class="row">
+  <div class="col col-md-6">
+    <div class="card">
+      <h2 class="card-header">PD Pool</h2>
+      <table class="table table-hover attr-table">
+        <tr><th scope="row">Subnet</th><td>{{ object.subnet|linkify }}</td></tr>
+        <tr><th scope="row">Prefix</th><td>{{ object.prefix }}</td></tr>
+        <tr><th scope="row">Prefix length</th><td>/{{ object.prefix_len }}</td></tr>
+        <tr><th scope="row">Delegated length</th><td>/{{ object.delegated_len }}</td></tr>
+        <tr><th scope="row">Description</th><td>{{ object.description|placeholder }}</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="col col-md-6">
+    {% include 'inc/panels/tags.html' %}
+    {% include 'inc/panels/custom_fields.html' %}
+  </div>
+</div>
+{% endblock %}

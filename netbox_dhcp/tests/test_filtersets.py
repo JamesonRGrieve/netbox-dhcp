@@ -2,8 +2,14 @@
 """FilterSet tests against a real DB (no mocks)."""
 from django.test import TestCase
 from utilities.testing import create_test_device
-from netbox_dhcp.filtersets import DHCPOptionFilterSet, DHCPReservationFilterSet, DHCPScopeFilterSet
-from netbox_dhcp.models import DHCPOption, DHCPReservation, DHCPScope
+from netbox_dhcp.filtersets import (
+    DHCPOptionFilterSet, DHCPReservationFilterSet, DHCPScopeFilterSet,
+    DHCPv6PDPoolFilterSet, DHCPv6PeerFilterSet, DHCPv6ReservationFilterSet, DHCPv6SubnetFilterSet,
+)
+from netbox_dhcp.models import (
+    DHCPOption, DHCPReservation, DHCPScope,
+    DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
+)
 
 
 class DHCPScopeFilterSetTest(TestCase):
@@ -65,3 +71,80 @@ class DHCPOptionFilterSetTest(TestCase):
 
     def test_search(self):
         self.assertEqual(DHCPOptionFilterSet({"q": "lab.local"}, self.queryset).qs.count(), 1)
+
+
+class DHCPv6SubnetFilterSetTest(TestCase):
+    queryset = DHCPv6Subnet.objects.all()
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.d1 = create_test_device("dhcp1")
+        cls.d2 = create_test_device("dhcp2")
+        DHCPv6Subnet.objects.create(device=cls.d1, name="HOME6", interface_name="HOME_HOSTS")
+        DHCPv6Subnet.objects.create(device=cls.d1, name="IOT6", interface_name="IOT")
+        DHCPv6Subnet.objects.create(device=cls.d2, name="LAB6")
+
+    def test_device_id(self):
+        self.assertEqual(DHCPv6SubnetFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 2)
+
+    def test_search(self):
+        self.assertEqual(DHCPv6SubnetFilterSet({"q": "HOME_HOSTS"}, self.queryset).qs.count(), 1)
+
+
+class DHCPv6ReservationFilterSetTest(TestCase):
+    queryset = DHCPv6Reservation.objects.all()
+
+    @classmethod
+    def setUpTestData(cls):
+        d = create_test_device("dhcp1")
+        cls.s1 = DHCPv6Subnet.objects.create(device=d, name="A6")
+        cls.s2 = DHCPv6Subnet.objects.create(device=d, name="B6")
+        DHCPv6Reservation.objects.create(subnet=cls.s1, duid="00:01:aa", ip_address="fd00:92:d::11", hostname="nas")
+        DHCPv6Reservation.objects.create(subnet=cls.s1, duid="00:01:bb", ip_address="fd00:92:d::12")
+        DHCPv6Reservation.objects.create(subnet=cls.s2, duid="00:01:cc", ip_address="fd00:92:e::11")
+
+    def test_subnet_id(self):
+        self.assertEqual(DHCPv6ReservationFilterSet({"subnet_id": [self.s1.pk]}, self.queryset).qs.count(), 2)
+
+    def test_search(self):
+        self.assertEqual(DHCPv6ReservationFilterSet({"q": "nas"}, self.queryset).qs.count(), 1)
+
+
+class DHCPv6PDPoolFilterSetTest(TestCase):
+    queryset = DHCPv6PDPool.objects.all()
+
+    @classmethod
+    def setUpTestData(cls):
+        d = create_test_device("dhcp1")
+        cls.s1 = DHCPv6Subnet.objects.create(device=d, name="A6")
+        cls.s2 = DHCPv6Subnet.objects.create(device=d, name="B6")
+        DHCPv6PDPool.objects.create(subnet=cls.s1, prefix="fd00:92:d::/56", prefix_len=56, delegated_len=64)
+        DHCPv6PDPool.objects.create(subnet=cls.s1, prefix="fd00:92:e::/56", prefix_len=56, delegated_len=64)
+        DHCPv6PDPool.objects.create(subnet=cls.s2, prefix="fd00:92:f::/56", prefix_len=56, delegated_len=60)
+
+    def test_subnet_id(self):
+        self.assertEqual(DHCPv6PDPoolFilterSet({"subnet_id": [self.s1.pk]}, self.queryset).qs.count(), 2)
+
+    def test_search(self):
+        self.assertEqual(DHCPv6PDPoolFilterSet({"q": "fd00:92:f"}, self.queryset).qs.count(), 1)
+
+
+class DHCPv6PeerFilterSetTest(TestCase):
+    queryset = DHCPv6Peer.objects.all()
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.d1 = create_test_device("dhcp1")
+        cls.d2 = create_test_device("dhcp2")
+        DHCPv6Peer.objects.create(device=cls.d1, name="ha1", url="https://[fd00::1]:8000/", role="primary")
+        DHCPv6Peer.objects.create(device=cls.d1, name="ha2", url="https://[fd00::2]:8000/", role="secondary")
+        DHCPv6Peer.objects.create(device=cls.d2, name="ha3", url="https://[fd00::3]:8000/", role="backup")
+
+    def test_device_id(self):
+        self.assertEqual(DHCPv6PeerFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 2)
+
+    def test_role(self):
+        self.assertEqual(DHCPv6PeerFilterSet({"role": ["secondary"]}, self.queryset).qs.count(), 1)
+
+    def test_search(self):
+        self.assertEqual(DHCPv6PeerFilterSet({"q": "ha3"}, self.queryset).qs.count(), 1)

@@ -1,0 +1,50 @@
+{% extends 'generic/object.html' %}
+{% load helpers %}
+{% block content %}
+<div class="row">
+  <div class="col col-md-6">
+    <div class="card">
+      <h2 class="card-header">Subnet</h2>
+      <table class="table table-hover attr-table">
+        <tr><th scope="row">Device</th><td>{{ object.device|linkify }}</td></tr>
+        <tr><th scope="row">Name</th><td>{{ object.name }}</td></tr>
+        <tr><th scope="row">Prefix</th><td>{{ object.prefix|linkify|placeholder }}</td></tr>
+        <tr><th scope="row">Interface</th><td>{{ object.interface_name|placeholder }}</td></tr>
+        <tr><th scope="row">Enabled</th><td>{% checkmark object.enabled %}</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2 class="card-header">Options</h2>
+      <table class="table table-hover attr-table">
+        <tr><th scope="row">Pools</th><td><pre class="mb-0">{{ object.pools|placeholder }}</pre></td></tr>
+        <tr><th scope="row">DNS servers</th><td>{{ object.dns_servers|placeholder }}</td></tr>
+        <tr><th scope="row">Domain search</th><td>{{ object.domain_search|placeholder }}</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="col col-md-6">
+    <div class="card">
+      <h2 class="card-header">Reservations</h2>
+      <table class="table table-hover attr-table">
+        {% for r in object.reservations.all %}
+        <tr><td>{{ r.duid }}</td><td>{{ r.ip_address }}</td><td>{{ r.hostname|placeholder }}</td></tr>
+        {% empty %}
+        <tr><td colspan="3" class="text-muted">No reservations</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+    <div class="card">
+      <h2 class="card-header">PD Pools</h2>
+      <table class="table table-hover attr-table">
+        {% for p in object.pd_pools.all %}
+        <tr><td>{{ p.prefix }}</td><td>/{{ p.prefix_len }}</td><td>/{{ p.delegated_len }}</td></tr>
+        {% empty %}
+        <tr><td colspan="3" class="text-muted">No PD pools</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+    {% include 'inc/panels/tags.html' %}
+    {% include 'inc/panels/custom_fields.html' %}
+  </div>
+</div>
+{% endblock %}

@@ -8,5 +8,9 @@ router = NetBoxRouter()
 router.register("scopes", views.DHCPScopeViewSet)
 router.register("reservations", views.DHCPReservationViewSet)
 router.register("options", views.DHCPOptionViewSet)
+router.register("dhcpv6-subnets", views.DHCPv6SubnetViewSet)
+router.register("dhcpv6-reservations", views.DHCPv6ReservationViewSet)
+router.register("dhcpv6-pd-pools", views.DHCPv6PDPoolViewSet)
+router.register("dhcpv6-peers", views.DHCPv6PeerViewSet)
 
 urlpatterns = router.urls

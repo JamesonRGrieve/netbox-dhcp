@@ -3,8 +3,11 @@ import django_filters
 from dcim.models import Device
 from django.db.models import Q
 from netbox.filtersets import NetBoxModelFilterSet
-from .choices import DHCPBackendChoices
-from .models import DHCPOption, DHCPReservation, DHCPScope
+from .choices import DHCPBackendChoices, DHCPv6PeerRoleChoices
+from .models import (
+    DHCPOption, DHCPReservation, DHCPScope,
+    DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
+)
 
 
 class DHCPScopeFilterSet(NetBoxModelFilterSet):
@@ -52,3 +55,62 @@ class DHCPOptionFilterSet(NetBoxModelFilterSet):
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(value__icontains=value))
+
+
+class DHCPv6SubnetFilterSet(NetBoxModelFilterSet):
+    device_id = django_filters.ModelMultipleChoiceFilter(
+        field_name="device", queryset=Device.objects.all(), label="Device (ID)"
+    )
+
+    class Meta:
+        model = DHCPv6Subnet
+        fields = ["id", "name", "interface_name", "enabled"]
+
+    def search(self, queryset, name, value):
+        return queryset.filter(
+            Q(name__icontains=value)
+            | Q(interface_name__icontains=value)
+            | Q(domain_search__icontains=value)
+        )
+
+
+class DHCPv6ReservationFilterSet(NetBoxModelFilterSet):
+    subnet_id = django_filters.ModelMultipleChoiceFilter(
+        field_name="subnet", queryset=DHCPv6Subnet.objects.all(), label="Subnet (ID)"
+    )
+
+    class Meta:
+        model = DHCPv6Reservation
+        fields = ["id", "duid", "ip_address", "hostname"]
+
+    def search(self, queryset, name, value):
+        return queryset.filter(
+            Q(duid__icontains=value) | Q(ip_address__icontains=value) | Q(hostname__icontains=value)
+        )
+
+
+class DHCPv6PDPoolFilterSet(NetBoxModelFilterSet):
+    subnet_id = django_filters.ModelMultipleChoiceFilter(
+        field_name="subnet", queryset=DHCPv6Subnet.objects.all(), label="Subnet (ID)"
+    )
+
+    class Meta:
+        model = DHCPv6PDPool
+        fields = ["id", "prefix", "prefix_len", "delegated_len"]
+
+    def search(self, queryset, name, value):
+        return queryset.filter(Q(prefix__icontains=value) | Q(description__icontains=value))
+
+
+class DHCPv6PeerFilterSet(NetBoxModelFilterSet):
+    device_id = django_filters.ModelMultipleChoiceFilter(
+        field_name="device", queryset=Device.objects.all(), label="Device (ID)"
+    )
+    role = django_filters.MultipleChoiceFilter(choices=DHCPv6PeerRoleChoices)
+
+    class Meta:
+        model = DHCPv6Peer
+        fields = ["id", "name", "url"]
+
+    def search(self, queryset, name, value):
+        return queryset.filter(Q(name__icontains=value) | Q(url__icontains=value))

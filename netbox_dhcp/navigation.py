@@ -16,9 +16,32 @@ _options = PluginMenuItem(
     link_text="Options",
     buttons=[PluginMenuButton("plugins:netbox_dhcp:dhcpoption_add", "Add", "mdi mdi-plus-thick")],
 )
+_v6_subnets = PluginMenuItem(
+    link="plugins:netbox_dhcp:dhcpv6subnet_list",
+    link_text="Subnets",
+    buttons=[PluginMenuButton("plugins:netbox_dhcp:dhcpv6subnet_add", "Add", "mdi mdi-plus-thick")],
+)
+_v6_reservations = PluginMenuItem(
+    link="plugins:netbox_dhcp:dhcpv6reservation_list",
+    link_text="Reservations",
+    buttons=[PluginMenuButton("plugins:netbox_dhcp:dhcpv6reservation_add", "Add", "mdi mdi-plus-thick")],
+)
+_v6_pd_pools = PluginMenuItem(
+    link="plugins:netbox_dhcp:dhcpv6pdpool_list",
+    link_text="PD Pools",
+    buttons=[PluginMenuButton("plugins:netbox_dhcp:dhcpv6pdpool_add", "Add", "mdi mdi-plus-thick")],
+)
+_v6_peers = PluginMenuItem(
+    link="plugins:netbox_dhcp:dhcpv6peer_list",
+    link_text="Peers",
+    buttons=[PluginMenuButton("plugins:netbox_dhcp:dhcpv6peer_add", "Add", "mdi mdi-plus-thick")],
+)
 
 menu = PluginMenu(
     label="DHCP",
-    groups=(("DHCP", (_scopes, _reservations, _options)),),
+    groups=(
+        ("DHCP", (_scopes, _reservations, _options)),
+        ("DHCPv6", (_v6_subnets, _v6_reservations, _v6_pd_pools, _v6_peers)),
+    ),
     icon_class="mdi mdi-ip-network-outline",
 )

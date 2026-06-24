@@ -76,3 +76,103 @@ class DHCPOptionDeleteView(generic.ObjectDeleteView):
 class DHCPOptionBulkDeleteView(generic.BulkDeleteView):
     queryset = models.DHCPOption.objects.all()
     table = tables.DHCPOptionTable
+
+
+class DHCPv6SubnetView(generic.ObjectView):
+    queryset = models.DHCPv6Subnet.objects.all()
+
+
+class DHCPv6SubnetListView(generic.ObjectListView):
+    queryset = models.DHCPv6Subnet.objects.all()
+    table = tables.DHCPv6SubnetTable
+    filterset = filtersets.DHCPv6SubnetFilterSet
+    filterset_form = forms.DHCPv6SubnetFilterForm
+
+
+class DHCPv6SubnetEditView(generic.ObjectEditView):
+    queryset = models.DHCPv6Subnet.objects.all()
+    form = forms.DHCPv6SubnetForm
+
+
+class DHCPv6SubnetDeleteView(generic.ObjectDeleteView):
+    queryset = models.DHCPv6Subnet.objects.all()
+
+
+class DHCPv6SubnetBulkDeleteView(generic.BulkDeleteView):
+    queryset = models.DHCPv6Subnet.objects.all()
+    table = tables.DHCPv6SubnetTable
+
+
+class DHCPv6ReservationView(generic.ObjectView):
+    queryset = models.DHCPv6Reservation.objects.all()
+
+
+class DHCPv6ReservationListView(generic.ObjectListView):
+    queryset = models.DHCPv6Reservation.objects.all()
+    table = tables.DHCPv6ReservationTable
+    filterset = filtersets.DHCPv6ReservationFilterSet
+    filterset_form = forms.DHCPv6ReservationFilterForm
+
+
+class DHCPv6ReservationEditView(generic.ObjectEditView):
+    queryset = models.DHCPv6Reservation.objects.all()
+    form = forms.DHCPv6ReservationForm
+
+
+class DHCPv6ReservationDeleteView(generic.ObjectDeleteView):
+    queryset = models.DHCPv6Reservation.objects.all()
+
+
+class DHCPv6ReservationBulkDeleteView(generic.BulkDeleteView):
+    queryset = models.DHCPv6Reservation.objects.all()
+    table = tables.DHCPv6ReservationTable
+
+
+class DHCPv6PDPoolView(generic.ObjectView):
+    queryset = models.DHCPv6PDPool.objects.all()
+
+
+class DHCPv6PDPoolListView(generic.ObjectListView):
+    queryset = models.DHCPv6PDPool.objects.all()
+    table = tables.DHCPv6PDPoolTable
+    filterset = filtersets.DHCPv6PDPoolFilterSet
+    filterset_form = forms.DHCPv6PDPoolFilterForm
+
+
+class DHCPv6PDPoolEditView(generic.ObjectEditView):
+    queryset = models.DHCPv6PDPool.objects.all()
+    form = forms.DHCPv6PDPoolForm
+
+
+class DHCPv6PDPoolDeleteView(generic.ObjectDeleteView):
+    queryset = models.DHCPv6PDPool.objects.all()
+
+
+class DHCPv6PDPoolBulkDeleteView(generic.BulkDeleteView):
+    queryset = models.DHCPv6PDPool.objects.all()
+    table = tables.DHCPv6PDPoolTable
+
+
+class DHCPv6PeerView(generic.ObjectView):
+    queryset = models.DHCPv6Peer.objects.all()
+
+
+class DHCPv6PeerListView(generic.ObjectListView):
+    queryset = models.DHCPv6Peer.objects.all()
+    table = tables.DHCPv6PeerTable
+    filterset = filtersets.DHCPv6PeerFilterSet
+    filterset_form = forms.DHCPv6PeerFilterForm
+
+
+class DHCPv6PeerEditView(generic.ObjectEditView):
+    queryset = models.DHCPv6Peer.objects.all()
+    form = forms.DHCPv6PeerForm
+
+
+class DHCPv6PeerDeleteView(generic.ObjectDeleteView):
+    queryset = models.DHCPv6Peer.objects.all()
+
+
+class DHCPv6PeerBulkDeleteView(generic.BulkDeleteView):
+    queryset = models.DHCPv6Peer.objects.all()
+    table = tables.DHCPv6PeerTable

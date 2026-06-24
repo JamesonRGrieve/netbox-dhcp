@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 import django_tables2 as tables
 from netbox.tables import NetBoxTable, columns
-from .models import DHCPOption, DHCPReservation, DHCPScope
+from .models import (
+    DHCPOption, DHCPReservation, DHCPScope,
+    DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
+)
 
 
 class DHCPScopeTable(NetBoxTable):
@@ -40,3 +43,51 @@ class DHCPOptionTable(NetBoxTable):
         model = DHCPOption
         fields = ("pk", "id", "scope", "number", "value", "tags", "created", "last_updated")
         default_columns = ("scope", "number", "value")
+
+
+class DHCPv6SubnetTable(NetBoxTable):
+    device = tables.Column(linkify=True)
+    name = tables.Column(linkify=True)
+    prefix = tables.Column(linkify=True)
+    tags = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpv6subnet_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = DHCPv6Subnet
+        fields = (
+            "pk", "id", "device", "name", "prefix", "interface_name", "pools", "dns_servers",
+            "domain_search", "enabled", "tags", "created", "last_updated",
+        )
+        default_columns = ("device", "name", "prefix", "interface_name", "enabled")
+
+
+class DHCPv6ReservationTable(NetBoxTable):
+    subnet = tables.Column(linkify=True)
+    ip_address = tables.Column(linkify=False)
+    tags = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpv6reservation_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = DHCPv6Reservation
+        fields = ("pk", "id", "subnet", "duid", "ip_address", "hostname", "description", "tags", "created", "last_updated")
+        default_columns = ("subnet", "duid", "ip_address", "hostname")
+
+
+class DHCPv6PDPoolTable(NetBoxTable):
+    subnet = tables.Column(linkify=True)
+    tags = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpv6pdpool_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = DHCPv6PDPool
+        fields = ("pk", "id", "subnet", "prefix", "prefix_len", "delegated_len", "description", "tags", "created", "last_updated")
+        default_columns = ("subnet", "prefix", "prefix_len", "delegated_len")
+
+
+class DHCPv6PeerTable(NetBoxTable):
+    device = tables.Column(linkify=True)
+    name = tables.Column(linkify=True)
+    role = columns.ChoiceFieldColumn()
+    tags = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpv6peer_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = DHCPv6Peer
+        fields = ("pk", "id", "device", "name", "url", "role", "tags", "created", "last_updated")
+        default_columns = ("device", "name", "url", "role")
