@@ -5,7 +5,7 @@ from django.db.models import Q
 from netbox.filtersets import NetBoxModelFilterSet
 from .choices import DHCPBackendChoices, DHCPv6PeerRoleChoices
 from .models import (
-    DHCPOption, DHCPReservation, DHCPScope,
+    DHCPBootEntry, DHCPOption, DHCPReservation, DHCPScope,
     DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
 )
 
@@ -55,6 +55,19 @@ class DHCPOptionFilterSet(NetBoxModelFilterSet):
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(value__icontains=value))
+
+
+class DHCPBootEntryFilterSet(NetBoxModelFilterSet):
+    scope_id = django_filters.ModelMultipleChoiceFilter(
+        field_name="scope", queryset=DHCPScope.objects.all(), label="Scope (ID)"
+    )
+
+    class Meta:
+        model = DHCPBootEntry
+        fields = ["id", "client_arch", "boot_file", "tftp_server"]
+
+    def search(self, queryset, name, value):
+        return queryset.filter(Q(boot_file__icontains=value) | Q(tftp_server__icontains=value))
 
 
 class DHCPv6SubnetFilterSet(NetBoxModelFilterSet):

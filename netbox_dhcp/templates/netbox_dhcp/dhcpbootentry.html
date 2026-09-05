@@ -1,0 +1,22 @@
+{% extends 'generic/object.html' %}
+{% load helpers %}
+{% block content %}
+<div class="row">
+  <div class="col col-md-6">
+    <div class="card">
+      <h2 class="card-header">Boot Entry</h2>
+      <table class="table table-hover attr-table">
+        <tr><th scope="row">Scope</th><td>{{ object.scope|linkify }}</td></tr>
+        <tr><th scope="row">Client Architecture</th><td>{{ object.client_arch }}</td></tr>
+        <tr><th scope="row">Boot File</th><td>{{ object.boot_file }}</td></tr>
+        <tr><th scope="row">TFTP Server</th><td>{{ object.tftp_server|placeholder }}</td></tr>
+        <tr><th scope="row">Description</th><td>{{ object.description|placeholder }}</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="col col-md-6">
+    {% include 'inc/panels/tags.html' %}
+    {% include 'inc/panels/custom_fields.html' %}
+  </div>
+</div>
+{% endblock %}

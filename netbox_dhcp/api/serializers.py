@@ -3,7 +3,7 @@ from dcim.api.serializers import DeviceSerializer
 from netbox.api.serializers import NetBoxModelSerializer
 from rest_framework import serializers
 from ..models import (
-    DHCPOption, DHCPReservation, DHCPScope,
+    DHCPBootEntry, DHCPOption, DHCPReservation, DHCPScope,
     DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
 )
 
@@ -47,6 +47,19 @@ class DHCPOptionSerializer(NetBoxModelSerializer):
             "tags", "custom_fields", "created", "last_updated",
         ]
         brief_fields = ["id", "url", "display", "number", "value"]
+
+
+class DHCPBootEntrySerializer(NetBoxModelSerializer):
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_dhcp-api:dhcpbootentry-detail")
+    scope = DHCPScopeSerializer(nested=True)
+
+    class Meta:
+        model = DHCPBootEntry
+        fields = [
+            "id", "url", "display", "scope", "client_arch", "boot_file", "tftp_server", "description",
+            "tags", "custom_fields", "created", "last_updated",
+        ]
+        brief_fields = ["id", "url", "display", "client_arch", "boot_file"]
 
 
 class DHCPv6SubnetSerializer(NetBoxModelSerializer):

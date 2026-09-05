@@ -2,7 +2,7 @@
 """REST API CRUD tests against a real DB + real API client (no mocks)."""
 from utilities.testing import APIViewTestCases, create_test_device
 from netbox_dhcp.models import (
-    DHCPOption, DHCPReservation, DHCPScope,
+    DHCPBootEntry, DHCPOption, DHCPReservation, DHCPScope,
     DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
 )
 
@@ -76,6 +76,27 @@ class DHCPOptionAPITest(_CRUD):
             {"scope": scope.pk, "number": 42, "value": "192.168.5.2"},
             {"scope": scope.pk, "number": 66, "value": "tftp.lab"},
             {"scope": scope.pk, "number": 67, "value": "pxelinux.0"},
+        ]
+
+
+class DHCPBootEntryAPITest(_CRUD):
+    model = DHCPBootEntry
+    brief_fields = ["boot_file", "client_arch", "display", "id", "url"]
+    bulk_update_data = {"tftp_server": "10.0.0.9"}
+
+    @classmethod
+    def setUpTestData(cls):
+        d = create_test_device("dhcp1")
+        scope = DHCPScope.objects.create(device=d, name="A", range_start="192.168.5.10", range_end="192.168.5.250")
+        DHCPBootEntry.objects.bulk_create([
+            DHCPBootEntry(scope=scope, client_arch=0, boot_file="netboot.xyz.kpxe"),
+            DHCPBootEntry(scope=scope, client_arch=6, boot_file="grubia32.efi"),
+            DHCPBootEntry(scope=scope, client_arch=7, boot_file="grubx64.efi"),
+        ])
+        cls.create_data = [
+            {"scope": scope.pk, "client_arch": 9, "boot_file": "grubx64.efi"},
+            {"scope": scope.pk, "client_arch": 11, "boot_file": "grubaa64.efi", "tftp_server": "10.0.0.9"},
+            {"scope": scope.pk, "client_arch": 2, "boot_file": "boot/x86/wdsnbp.com"},
         ]
 
 

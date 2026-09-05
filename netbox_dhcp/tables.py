@@ -2,7 +2,7 @@
 import django_tables2 as tables
 from netbox.tables import NetBoxTable, columns
 from .models import (
-    DHCPOption, DHCPReservation, DHCPScope,
+    DHCPBootEntry, DHCPOption, DHCPReservation, DHCPScope,
     DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
 )
 
@@ -43,6 +43,16 @@ class DHCPOptionTable(NetBoxTable):
         model = DHCPOption
         fields = ("pk", "id", "scope", "number", "value", "tags", "created", "last_updated")
         default_columns = ("scope", "number", "value")
+
+
+class DHCPBootEntryTable(NetBoxTable):
+    scope = tables.Column(linkify=True)
+    tags = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpbootentry_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = DHCPBootEntry
+        fields = ("pk", "id", "scope", "client_arch", "boot_file", "tftp_server", "description", "tags", "created", "last_updated")
+        default_columns = ("scope", "client_arch", "boot_file", "tftp_server")
 
 
 class DHCPv6SubnetTable(NetBoxTable):

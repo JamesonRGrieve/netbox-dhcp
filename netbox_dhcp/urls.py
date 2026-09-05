@@ -31,6 +31,15 @@ urlpatterns = [
     path("options/<int:pk>/delete/", views.DHCPOptionDeleteView.as_view(), name="dhcpoption_delete"),
     path("options/<int:pk>/changelog/", ObjectChangeLogView.as_view(), name="dhcpoption_changelog", kwargs={"model": models.DHCPOption}),
     path("options/<int:pk>/journal/", ObjectJournalView.as_view(), name="dhcpoption_journal", kwargs={"model": models.DHCPOption}),
+    # Boot Entries
+    path("boot-entries/", views.DHCPBootEntryListView.as_view(), name="dhcpbootentry_list"),
+    path("boot-entries/add/", views.DHCPBootEntryEditView.as_view(), name="dhcpbootentry_add"),
+    path("boot-entries/delete/", views.DHCPBootEntryBulkDeleteView.as_view(), name="dhcpbootentry_bulk_delete"),
+    path("boot-entries/<int:pk>/", views.DHCPBootEntryView.as_view(), name="dhcpbootentry"),
+    path("boot-entries/<int:pk>/edit/", views.DHCPBootEntryEditView.as_view(), name="dhcpbootentry_edit"),
+    path("boot-entries/<int:pk>/delete/", views.DHCPBootEntryDeleteView.as_view(), name="dhcpbootentry_delete"),
+    path("boot-entries/<int:pk>/changelog/", ObjectChangeLogView.as_view(), name="dhcpbootentry_changelog", kwargs={"model": models.DHCPBootEntry}),
+    path("boot-entries/<int:pk>/journal/", ObjectJournalView.as_view(), name="dhcpbootentry_journal", kwargs={"model": models.DHCPBootEntry}),
     # DHCPv6 Subnets
     path("dhcpv6-subnets/", views.DHCPv6SubnetListView.as_view(), name="dhcpv6subnet_list"),
     path("dhcpv6-subnets/add/", views.DHCPv6SubnetEditView.as_view(), name="dhcpv6subnet_add"),

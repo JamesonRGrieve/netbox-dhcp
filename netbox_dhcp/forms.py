@@ -9,7 +9,7 @@ from utilities.forms.fields import (
 from utilities.forms.rendering import FieldSet
 from .choices import DHCPBackendChoices, DHCPv6PeerRoleChoices
 from .models import (
-    DHCPOption, DHCPReservation, DHCPScope,
+    DHCPBootEntry, DHCPOption, DHCPReservation, DHCPScope,
     DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
 )
 
@@ -50,6 +50,14 @@ class DHCPOptionForm(NetBoxModelForm):
         fields = ["scope", "number", "value", "tags"]
 
 
+class DHCPBootEntryForm(NetBoxModelForm):
+    scope = DynamicModelChoiceField(queryset=DHCPScope.objects.all())
+
+    class Meta:
+        model = DHCPBootEntry
+        fields = ["scope", "client_arch", "boot_file", "tftp_server", "description", "tags"]
+
+
 class DHCPScopeFilterForm(NetBoxModelFilterSetForm):
     model = DHCPScope
     device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
@@ -68,6 +76,12 @@ class DHCPOptionFilterForm(NetBoxModelFilterSetForm):
     model = DHCPOption
     scope_id = DynamicModelMultipleChoiceField(queryset=DHCPScope.objects.all(), required=False, label="Scope")
     tag = TagFilterField(DHCPOption)
+
+
+class DHCPBootEntryFilterForm(NetBoxModelFilterSetForm):
+    model = DHCPBootEntry
+    scope_id = DynamicModelMultipleChoiceField(queryset=DHCPScope.objects.all(), required=False, label="Scope")
+    tag = TagFilterField(DHCPBootEntry)
 
 
 class DHCPv6SubnetForm(NetBoxModelForm):

@@ -78,6 +78,31 @@ class DHCPOptionBulkDeleteView(generic.BulkDeleteView):
     table = tables.DHCPOptionTable
 
 
+class DHCPBootEntryView(generic.ObjectView):
+    queryset = models.DHCPBootEntry.objects.all()
+
+
+class DHCPBootEntryListView(generic.ObjectListView):
+    queryset = models.DHCPBootEntry.objects.all()
+    table = tables.DHCPBootEntryTable
+    filterset = filtersets.DHCPBootEntryFilterSet
+    filterset_form = forms.DHCPBootEntryFilterForm
+
+
+class DHCPBootEntryEditView(generic.ObjectEditView):
+    queryset = models.DHCPBootEntry.objects.all()
+    form = forms.DHCPBootEntryForm
+
+
+class DHCPBootEntryDeleteView(generic.ObjectDeleteView):
+    queryset = models.DHCPBootEntry.objects.all()
+
+
+class DHCPBootEntryBulkDeleteView(generic.BulkDeleteView):
+    queryset = models.DHCPBootEntry.objects.all()
+    table = tables.DHCPBootEntryTable
+
+
 class DHCPv6SubnetView(generic.ObjectView):
     queryset = models.DHCPv6Subnet.objects.all()
 

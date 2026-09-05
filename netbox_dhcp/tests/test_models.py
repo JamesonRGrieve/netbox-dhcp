@@ -6,7 +6,7 @@ from django.db.utils import IntegrityError
 from django.test import TestCase
 from utilities.testing import create_test_device
 from netbox_dhcp.models import (
-    DHCPOption, DHCPReservation, DHCPScope,
+    DHCPBootEntry, DHCPOption, DHCPReservation, DHCPScope,
     DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
 )
 
@@ -73,6 +73,29 @@ class DHCPOptionModelTest(TestCase):
         pk = o.pk
         self.scope.delete()
         self.assertFalse(DHCPOption.objects.filter(pk=pk).exists())
+
+
+class DHCPBootEntryModelTest(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        d = create_test_device("dhcp1")
+        cls.scope = DHCPScope.objects.create(device=d, name="HOME", range_start="192.168.5.130", range_end="192.168.5.190")
+
+    def test_create_str_url(self):
+        b = DHCPBootEntry.objects.create(scope=self.scope, client_arch=7, boot_file="grubx64.efi")
+        self.assertEqual(str(b), "arch 7 -> grubx64.efi")
+        self.assertIn("/plugins/dhcp/boot-entries/", b.get_absolute_url())
+
+    def test_unique_scope_arch(self):
+        DHCPBootEntry.objects.create(scope=self.scope, client_arch=0, boot_file="netboot.xyz.kpxe")
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            DHCPBootEntry.objects.create(scope=self.scope, client_arch=0, boot_file="pxelinux.0")
+
+    def test_cascade_from_scope(self):
+        b = DHCPBootEntry.objects.create(scope=self.scope, client_arch=9, boot_file="grubx64.efi")
+        pk = b.pk
+        self.scope.delete()
+        self.assertFalse(DHCPBootEntry.objects.filter(pk=pk).exists())
 
 
 class DHCPv6SubnetModelTest(TestCase):

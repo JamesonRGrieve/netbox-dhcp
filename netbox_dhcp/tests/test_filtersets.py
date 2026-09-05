@@ -3,11 +3,11 @@
 from django.test import TestCase
 from utilities.testing import create_test_device
 from netbox_dhcp.filtersets import (
-    DHCPOptionFilterSet, DHCPReservationFilterSet, DHCPScopeFilterSet,
+    DHCPBootEntryFilterSet, DHCPOptionFilterSet, DHCPReservationFilterSet, DHCPScopeFilterSet,
     DHCPv6PDPoolFilterSet, DHCPv6PeerFilterSet, DHCPv6ReservationFilterSet, DHCPv6SubnetFilterSet,
 )
 from netbox_dhcp.models import (
-    DHCPOption, DHCPReservation, DHCPScope,
+    DHCPBootEntry, DHCPOption, DHCPReservation, DHCPScope,
     DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
 )
 
@@ -71,6 +71,25 @@ class DHCPOptionFilterSetTest(TestCase):
 
     def test_search(self):
         self.assertEqual(DHCPOptionFilterSet({"q": "lab.local"}, self.queryset).qs.count(), 1)
+
+
+class DHCPBootEntryFilterSetTest(TestCase):
+    queryset = DHCPBootEntry.objects.all()
+
+    @classmethod
+    def setUpTestData(cls):
+        d = create_test_device("dhcp1")
+        cls.s1 = DHCPScope.objects.create(device=d, name="A", range_start="192.168.5.10", range_end="192.168.5.250")
+        cls.s2 = DHCPScope.objects.create(device=d, name="B", range_start="192.168.6.10", range_end="192.168.6.250")
+        DHCPBootEntry.objects.create(scope=cls.s1, client_arch=0, boot_file="netboot.xyz.kpxe")
+        DHCPBootEntry.objects.create(scope=cls.s1, client_arch=7, boot_file="grubx64.efi")
+        DHCPBootEntry.objects.create(scope=cls.s2, client_arch=0, boot_file="pxelinux.0")
+
+    def test_scope_id(self):
+        self.assertEqual(DHCPBootEntryFilterSet({"scope_id": [self.s1.pk]}, self.queryset).qs.count(), 2)
+
+    def test_search(self):
+        self.assertEqual(DHCPBootEntryFilterSet({"q": "grubx64"}, self.queryset).qs.count(), 1)
 
 
 class DHCPv6SubnetFilterSetTest(TestCase):

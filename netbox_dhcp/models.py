@@ -104,6 +104,43 @@ class DHCPOption(NetBoxModel):
         return reverse("plugins:netbox_dhcp:dhcpoption", args=[self.pk])
 
 
+class DHCPBootEntry(NetBoxModel):
+    """Arch-matched PXE boot: maps a DHCP option-93 client architecture to a
+    boot file + TFTP server within a scope, so one subnet can serve BIOS,
+    IA32-UEFI and x64-UEFI clients different loaders."""
+
+    scope = models.ForeignKey(
+        DHCPScope, on_delete=models.CASCADE, related_name="boot_entries",
+        help_text="The scope this boot entry applies to.",
+    )
+    client_arch = models.PositiveSmallIntegerField(
+        help_text="DHCP option 93 client architecture: 0=BIOS x86, 6=IA32 UEFI, "
+        "7=x64 UEFI (BC), 9=x86-64 UEFI, 11=ARM64 UEFI.",
+    )
+    boot_file = models.CharField(
+        max_length=255,
+        help_text="NBP filename served to this arch (e.g. netboot.xyz.kpxe, grubia32.efi, grubx64.efi).",
+    )
+    tftp_server = models.CharField(
+        max_length=255, blank=True,
+        help_text="TFTP server IP/host for this arch (blank = scope default).",
+    )
+    description = models.CharField(max_length=200, blank=True)
+
+    class Meta:
+        ordering = ["scope", "client_arch"]
+        verbose_name = "DHCP Boot Entry"
+        constraints = [
+            models.UniqueConstraint(fields=["scope", "client_arch"], name="netbox_dhcp_bootentry_unique_scope_arch"),
+        ]
+
+    def __str__(self):
+        return f"arch {self.client_arch} -> {self.boot_file}"
+
+    def get_absolute_url(self):
+        return reverse("plugins:netbox_dhcp:dhcpbootentry", args=[self.pk])
+
+
 class DHCPv6Subnet(NetBoxModel):
     """A DHCPv6 subnet served by a device on one interface/prefix (the v6 parent)."""
 

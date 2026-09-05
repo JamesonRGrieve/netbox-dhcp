@@ -2,11 +2,11 @@
 from netbox.api.viewsets import NetBoxModelViewSet
 from .. import filtersets
 from ..models import (
-    DHCPOption, DHCPReservation, DHCPScope,
+    DHCPBootEntry, DHCPOption, DHCPReservation, DHCPScope,
     DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
 )
 from .serializers import (
-    DHCPOptionSerializer, DHCPReservationSerializer, DHCPScopeSerializer,
+    DHCPBootEntrySerializer, DHCPOptionSerializer, DHCPReservationSerializer, DHCPScopeSerializer,
     DHCPv6PDPoolSerializer, DHCPv6PeerSerializer, DHCPv6ReservationSerializer, DHCPv6SubnetSerializer,
 )
 
@@ -27,6 +27,12 @@ class DHCPOptionViewSet(NetBoxModelViewSet):
     queryset = DHCPOption.objects.prefetch_related("scope", "tags")
     serializer_class = DHCPOptionSerializer
     filterset_class = filtersets.DHCPOptionFilterSet
+
+
+class DHCPBootEntryViewSet(NetBoxModelViewSet):
+    queryset = DHCPBootEntry.objects.prefetch_related("scope", "tags")
+    serializer_class = DHCPBootEntrySerializer
+    filterset_class = filtersets.DHCPBootEntryFilterSet
 
 
 class DHCPv6SubnetViewSet(NetBoxModelViewSet):
