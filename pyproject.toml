@@ -23,6 +23,10 @@ Repository = "https://github.com/JamesonRGrieve/netbox-dhcp"
 [tool.setuptools.packages.find]
 include = ["netbox_dhcp*"]
 
+[tool.setuptools.package-data]
+# Templates must ship in the wheel: prod installs a non-editable wheel from git.
+netbox_dhcp = ["templates/**/*.html"]
+
 [tool.black]
 line-length = 100
 
