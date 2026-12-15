@@ -5,8 +5,14 @@ from django.db.models import Q
 from netbox.filtersets import NetBoxModelFilterSet
 from .choices import DHCPBackendChoices, DHCPv6PeerRoleChoices
 from .models import (
-    DHCPBootEntry, DHCPOption, DHCPReservation, DHCPScope,
-    DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
+    DHCPBootEntry,
+    DHCPOption,
+    DHCPReservation,
+    DHCPScope,
+    DHCPv6PDPool,
+    DHCPv6Peer,
+    DHCPv6Reservation,
+    DHCPv6Subnet,
 )
 
 
@@ -81,9 +87,7 @@ class DHCPv6SubnetFilterSet(NetBoxModelFilterSet):
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(name__icontains=value)
-            | Q(interface_name__icontains=value)
-            | Q(domain_search__icontains=value)
+            Q(name__icontains=value) | Q(interface_name__icontains=value) | Q(domain_search__icontains=value)
         )
 
 
@@ -97,9 +101,7 @@ class DHCPv6ReservationFilterSet(NetBoxModelFilterSet):
         fields = ["id", "duid", "ip_address", "hostname"]
 
     def search(self, queryset, name, value):
-        return queryset.filter(
-            Q(duid__icontains=value) | Q(ip_address__icontains=value) | Q(hostname__icontains=value)
-        )
+        return queryset.filter(Q(duid__icontains=value) | Q(ip_address__icontains=value) | Q(hostname__icontains=value))
 
 
 class DHCPv6PDPoolFilterSet(NetBoxModelFilterSet):

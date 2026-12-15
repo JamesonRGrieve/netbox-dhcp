@@ -5,6 +5,7 @@ NetBox core models IPAM addresses and ranges but not DHCP *server* configuration
 serves which pool, static MAC->IP reservations, lease times, per-scope options. This plugin models
 that intent so a DHCP server (OPNsense ISC/Kea/dnsmasq, …) can be provisioned from NetBox.
 """
+
 from netbox.plugins import PluginConfig
 
 __version__ = "0.0.1"

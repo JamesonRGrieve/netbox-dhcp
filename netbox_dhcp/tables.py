@@ -2,8 +2,14 @@
 import django_tables2 as tables
 from netbox.tables import NetBoxTable, columns
 from .models import (
-    DHCPBootEntry, DHCPOption, DHCPReservation, DHCPScope,
-    DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
+    DHCPBootEntry,
+    DHCPOption,
+    DHCPReservation,
+    DHCPScope,
+    DHCPv6PDPool,
+    DHCPv6Peer,
+    DHCPv6Reservation,
+    DHCPv6Subnet,
 )
 
 
@@ -17,9 +23,25 @@ class DHCPScopeTable(NetBoxTable):
     class Meta(NetBoxTable.Meta):
         model = DHCPScope
         fields = (
-            "pk", "id", "device", "name", "interface_name", "prefix", "range_start", "range_end",
-            "gateway", "dns_servers", "domain_name", "default_lease_time", "max_lease_time",
-            "backend", "enabled", "description", "tags", "created", "last_updated",
+            "pk",
+            "id",
+            "device",
+            "name",
+            "interface_name",
+            "prefix",
+            "range_start",
+            "range_end",
+            "gateway",
+            "dns_servers",
+            "domain_name",
+            "default_lease_time",
+            "max_lease_time",
+            "backend",
+            "enabled",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
         )
         default_columns = ("device", "name", "interface_name", "range_start", "range_end", "enabled")
 
@@ -31,7 +53,18 @@ class DHCPReservationTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DHCPReservation
-        fields = ("pk", "id", "scope", "mac_address", "ip_address", "hostname", "description", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "scope",
+            "mac_address",
+            "ip_address",
+            "hostname",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("scope", "mac_address", "ip_address", "hostname")
 
 
@@ -51,7 +84,18 @@ class DHCPBootEntryTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DHCPBootEntry
-        fields = ("pk", "id", "scope", "client_arch", "boot_file", "tftp_server", "description", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "scope",
+            "client_arch",
+            "boot_file",
+            "tftp_server",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("scope", "client_arch", "boot_file", "tftp_server")
 
 
@@ -64,8 +108,19 @@ class DHCPv6SubnetTable(NetBoxTable):
     class Meta(NetBoxTable.Meta):
         model = DHCPv6Subnet
         fields = (
-            "pk", "id", "device", "name", "prefix", "interface_name", "pools", "dns_servers",
-            "domain_search", "enabled", "tags", "created", "last_updated",
+            "pk",
+            "id",
+            "device",
+            "name",
+            "prefix",
+            "interface_name",
+            "pools",
+            "dns_servers",
+            "domain_search",
+            "enabled",
+            "tags",
+            "created",
+            "last_updated",
         )
         default_columns = ("device", "name", "prefix", "interface_name", "enabled")
 
@@ -77,7 +132,18 @@ class DHCPv6ReservationTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DHCPv6Reservation
-        fields = ("pk", "id", "subnet", "duid", "ip_address", "hostname", "description", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "subnet",
+            "duid",
+            "ip_address",
+            "hostname",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("subnet", "duid", "ip_address", "hostname")
 
 
@@ -87,7 +153,18 @@ class DHCPv6PDPoolTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DHCPv6PDPool
-        fields = ("pk", "id", "subnet", "prefix", "prefix_len", "delegated_len", "description", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "subnet",
+            "prefix",
+            "prefix_len",
+            "delegated_len",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("subnet", "prefix", "prefix_len", "delegated_len")
 
 

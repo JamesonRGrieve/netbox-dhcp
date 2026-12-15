@@ -3,8 +3,14 @@ from dcim.api.serializers import DeviceSerializer
 from netbox.api.serializers import NetBoxModelSerializer
 from rest_framework import serializers
 from ..models import (
-    DHCPBootEntry, DHCPOption, DHCPReservation, DHCPScope,
-    DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
+    DHCPBootEntry,
+    DHCPOption,
+    DHCPReservation,
+    DHCPScope,
+    DHCPv6PDPool,
+    DHCPv6Peer,
+    DHCPv6Reservation,
+    DHCPv6Subnet,
 )
 
 
@@ -15,10 +21,27 @@ class DHCPScopeSerializer(NetBoxModelSerializer):
     class Meta:
         model = DHCPScope
         fields = [
-            "id", "url", "display", "device", "name", "interface_name", "prefix", "range_start",
-            "range_end", "gateway", "dns_servers", "domain_name", "default_lease_time",
-            "max_lease_time", "backend", "enabled", "description",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "name",
+            "interface_name",
+            "prefix",
+            "range_start",
+            "range_end",
+            "gateway",
+            "dns_servers",
+            "domain_name",
+            "default_lease_time",
+            "max_lease_time",
+            "backend",
+            "enabled",
+            "description",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "name"]
 
@@ -30,8 +53,18 @@ class DHCPReservationSerializer(NetBoxModelSerializer):
     class Meta:
         model = DHCPReservation
         fields = [
-            "id", "url", "display", "scope", "mac_address", "ip_address", "hostname", "description",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "scope",
+            "mac_address",
+            "ip_address",
+            "hostname",
+            "description",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "mac_address", "ip_address"]
 
@@ -43,8 +76,16 @@ class DHCPOptionSerializer(NetBoxModelSerializer):
     class Meta:
         model = DHCPOption
         fields = [
-            "id", "url", "display", "scope", "number", "value",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "scope",
+            "number",
+            "value",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "number", "value"]
 
@@ -56,8 +97,18 @@ class DHCPBootEntrySerializer(NetBoxModelSerializer):
     class Meta:
         model = DHCPBootEntry
         fields = [
-            "id", "url", "display", "scope", "client_arch", "boot_file", "tftp_server", "description",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "scope",
+            "client_arch",
+            "boot_file",
+            "tftp_server",
+            "description",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "client_arch", "boot_file"]
 
@@ -69,9 +120,21 @@ class DHCPv6SubnetSerializer(NetBoxModelSerializer):
     class Meta:
         model = DHCPv6Subnet
         fields = [
-            "id", "url", "display", "device", "name", "prefix", "interface_name", "pools",
-            "dns_servers", "domain_search", "enabled",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "name",
+            "prefix",
+            "interface_name",
+            "pools",
+            "dns_servers",
+            "domain_search",
+            "enabled",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "name"]
 
@@ -83,8 +146,18 @@ class DHCPv6ReservationSerializer(NetBoxModelSerializer):
     class Meta:
         model = DHCPv6Reservation
         fields = [
-            "id", "url", "display", "subnet", "duid", "ip_address", "hostname", "description",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "subnet",
+            "duid",
+            "ip_address",
+            "hostname",
+            "description",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "duid", "ip_address"]
 
@@ -96,8 +169,18 @@ class DHCPv6PDPoolSerializer(NetBoxModelSerializer):
     class Meta:
         model = DHCPv6PDPool
         fields = [
-            "id", "url", "display", "subnet", "prefix", "prefix_len", "delegated_len", "description",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "subnet",
+            "prefix",
+            "prefix_len",
+            "delegated_len",
+            "description",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "prefix", "delegated_len"]
 
@@ -112,7 +195,16 @@ class DHCPv6PeerSerializer(NetBoxModelSerializer):
     class Meta:
         model = DHCPv6Peer
         fields = [
-            "id", "url", "display", "device", "name", "peer_url", "role",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "name",
+            "peer_url",
+            "role",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "name"]

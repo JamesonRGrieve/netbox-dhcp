@@ -1,13 +1,20 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Model tests against a real DB (no mocks): range validation, uniqueness, cascade."""
+
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.utils import IntegrityError
 from django.test import TestCase
 from utilities.testing import create_test_device
 from netbox_dhcp.models import (
-    DHCPBootEntry, DHCPOption, DHCPReservation, DHCPScope,
-    DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
+    DHCPBootEntry,
+    DHCPOption,
+    DHCPReservation,
+    DHCPScope,
+    DHCPv6PDPool,
+    DHCPv6Peer,
+    DHCPv6Reservation,
+    DHCPv6Subnet,
 )
 
 
@@ -34,16 +41,22 @@ class DHCPScopeModelTest(TestCase):
             s.clean()
 
     def test_unique_device_name(self):
-        DHCPScope.objects.create(device=self.device, name="HOME", range_start="192.168.5.130", range_end="192.168.5.190")
+        DHCPScope.objects.create(
+            device=self.device, name="HOME", range_start="192.168.5.130", range_end="192.168.5.190"
+        )
         with self.assertRaises(IntegrityError), transaction.atomic():
-            DHCPScope.objects.create(device=self.device, name="HOME", range_start="192.168.6.10", range_end="192.168.6.20")
+            DHCPScope.objects.create(
+                device=self.device, name="HOME", range_start="192.168.6.10", range_end="192.168.6.20"
+            )
 
 
 class DHCPReservationModelTest(TestCase):
     @classmethod
     def setUpTestData(cls):
         d = create_test_device("dhcp1")
-        cls.scope = DHCPScope.objects.create(device=d, name="HOME", range_start="192.168.5.130", range_end="192.168.5.190")
+        cls.scope = DHCPScope.objects.create(
+            device=d, name="HOME", range_start="192.168.5.130", range_end="192.168.5.190"
+        )
 
     def test_create_and_unique_mac(self):
         DHCPReservation.objects.create(scope=self.scope, mac_address="aa:bb:cc:dd:ee:ff", ip_address="192.168.5.5")
@@ -61,7 +74,9 @@ class DHCPOptionModelTest(TestCase):
     @classmethod
     def setUpTestData(cls):
         d = create_test_device("dhcp1")
-        cls.scope = DHCPScope.objects.create(device=d, name="HOME", range_start="192.168.5.130", range_end="192.168.5.190")
+        cls.scope = DHCPScope.objects.create(
+            device=d, name="HOME", range_start="192.168.5.130", range_end="192.168.5.190"
+        )
 
     def test_unique_number(self):
         DHCPOption.objects.create(scope=self.scope, number=6, value="192.168.5.1")
@@ -79,7 +94,9 @@ class DHCPBootEntryModelTest(TestCase):
     @classmethod
     def setUpTestData(cls):
         d = create_test_device("dhcp1")
-        cls.scope = DHCPScope.objects.create(device=d, name="HOME", range_start="192.168.5.130", range_end="192.168.5.190")
+        cls.scope = DHCPScope.objects.create(
+            device=d, name="HOME", range_start="192.168.5.130", range_end="192.168.5.190"
+        )
 
     def test_create_str_url(self):
         b = DHCPBootEntry.objects.create(scope=self.scope, client_arch=7, boot_file="grubx64.efi")

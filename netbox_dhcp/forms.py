@@ -4,13 +4,21 @@ from django import forms
 from ipam.models import Prefix
 from netbox.forms import NetBoxModelFilterSetForm, NetBoxModelForm
 from utilities.forms.fields import (
-    DynamicModelChoiceField, DynamicModelMultipleChoiceField, TagFilterField,
+    DynamicModelChoiceField,
+    DynamicModelMultipleChoiceField,
+    TagFilterField,
 )
 from utilities.forms.rendering import FieldSet
 from .choices import DHCPBackendChoices, DHCPv6PeerRoleChoices
 from .models import (
-    DHCPBootEntry, DHCPOption, DHCPReservation, DHCPScope,
-    DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
+    DHCPBootEntry,
+    DHCPOption,
+    DHCPReservation,
+    DHCPScope,
+    DHCPv6PDPool,
+    DHCPv6Peer,
+    DHCPv6Reservation,
+    DHCPv6Subnet,
 )
 
 
@@ -28,9 +36,21 @@ class DHCPScopeForm(NetBoxModelForm):
     class Meta:
         model = DHCPScope
         fields = [
-            "device", "name", "interface_name", "prefix", "range_start", "range_end", "gateway",
-            "dns_servers", "domain_name", "default_lease_time", "max_lease_time", "backend",
-            "enabled", "description", "tags",
+            "device",
+            "name",
+            "interface_name",
+            "prefix",
+            "range_start",
+            "range_end",
+            "gateway",
+            "dns_servers",
+            "domain_name",
+            "default_lease_time",
+            "max_lease_time",
+            "backend",
+            "enabled",
+            "description",
+            "tags",
         ]
 
 
@@ -98,8 +118,15 @@ class DHCPv6SubnetForm(NetBoxModelForm):
     class Meta:
         model = DHCPv6Subnet
         fields = [
-            "device", "name", "prefix", "interface_name", "pools", "dns_servers",
-            "domain_search", "enabled", "tags",
+            "device",
+            "name",
+            "prefix",
+            "interface_name",
+            "pools",
+            "dns_servers",
+            "domain_search",
+            "enabled",
+            "tags",
         ]
 
 

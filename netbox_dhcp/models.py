@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """DHCP server model: a scope (pool) served by a device, its static reservations, and options."""
+
 from ipaddress import ip_address
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -12,7 +13,9 @@ class DHCPScope(NetBoxModel):
     """A DHCP pool served by a device on one interface/subnet."""
 
     device = models.ForeignKey(
-        "dcim.Device", on_delete=models.CASCADE, related_name="dhcp_scopes",
+        "dcim.Device",
+        on_delete=models.CASCADE,
+        related_name="dhcp_scopes",
         help_text="The device serving this scope (the DHCP server).",
     )
     name = models.CharField(max_length=128, help_text="Scope label (often the interface/subnet name).")
@@ -20,7 +23,11 @@ class DHCPScope(NetBoxModel):
         max_length=128, blank=True, help_text="Server interface token (e.g. OPNsense HOME_HOSTS)."
     )
     prefix = models.ForeignKey(
-        "ipam.Prefix", on_delete=models.SET_NULL, null=True, blank=True, related_name="dhcp_scopes",
+        "ipam.Prefix",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="dhcp_scopes",
         help_text="The subnet this scope serves.",
     )
     range_start = models.GenericIPAddressField(help_text="First address of the pool.")
@@ -110,7 +117,9 @@ class DHCPBootEntry(NetBoxModel):
     IA32-UEFI and x64-UEFI clients different loaders."""
 
     scope = models.ForeignKey(
-        DHCPScope, on_delete=models.CASCADE, related_name="boot_entries",
+        DHCPScope,
+        on_delete=models.CASCADE,
+        related_name="boot_entries",
         help_text="The scope this boot entry applies to.",
     )
     client_arch = models.PositiveSmallIntegerField(
@@ -122,7 +131,8 @@ class DHCPBootEntry(NetBoxModel):
         help_text="NBP filename served to this arch (e.g. netboot.xyz.kpxe, grubia32.efi, grubx64.efi).",
     )
     tftp_server = models.CharField(
-        max_length=255, blank=True,
+        max_length=255,
+        blank=True,
         help_text="TFTP server IP/host for this arch (blank = scope default).",
     )
     description = models.CharField(max_length=200, blank=True)
@@ -145,12 +155,18 @@ class DHCPv6Subnet(NetBoxModel):
     """A DHCPv6 subnet served by a device on one interface/prefix (the v6 parent)."""
 
     device = models.ForeignKey(
-        "dcim.Device", on_delete=models.CASCADE, related_name="dhcpv6_subnets",
+        "dcim.Device",
+        on_delete=models.CASCADE,
+        related_name="dhcpv6_subnets",
         help_text="The device serving this v6 subnet (the DHCPv6 server).",
     )
     name = models.CharField(max_length=100, help_text="Subnet label (often the interface/prefix name).")
     prefix = models.ForeignKey(
-        "ipam.Prefix", on_delete=models.PROTECT, null=True, blank=True, related_name="+",
+        "ipam.Prefix",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
         help_text="The IPv6 prefix this subnet serves.",
     )
     interface_name = models.CharField(
@@ -222,7 +238,9 @@ class DHCPv6Peer(NetBoxModel):
     """A DHCPv6 HA control-plane peer for a device."""
 
     device = models.ForeignKey(
-        "dcim.Device", on_delete=models.CASCADE, related_name="dhcpv6_peers",
+        "dcim.Device",
+        on_delete=models.CASCADE,
+        related_name="dhcpv6_peers",
         help_text="The device this control-plane peer belongs to.",
     )
     name = models.CharField(max_length=100)

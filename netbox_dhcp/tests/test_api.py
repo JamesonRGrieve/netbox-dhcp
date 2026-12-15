@@ -1,11 +1,18 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """REST API CRUD tests against a real DB + real API client (no mocks)."""
+
 import unittest
 
 from utilities.testing import APIViewTestCases, create_test_device
 from netbox_dhcp.models import (
-    DHCPBootEntry, DHCPOption, DHCPReservation, DHCPScope,
-    DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
+    DHCPBootEntry,
+    DHCPOption,
+    DHCPReservation,
+    DHCPScope,
+    DHCPv6PDPool,
+    DHCPv6Peer,
+    DHCPv6Reservation,
+    DHCPv6Subnet,
 )
 
 
@@ -36,15 +43,29 @@ class DHCPScopeAPITest(_CRUD):
     @classmethod
     def setUpTestData(cls):
         device = create_test_device("dhcp1")
-        DHCPScope.objects.bulk_create([
-            DHCPScope(device=device, name="A", range_start="192.168.5.10", range_end="192.168.5.20"),
-            DHCPScope(device=device, name="B", range_start="192.168.6.10", range_end="192.168.6.20"),
-            DHCPScope(device=device, name="C", range_start="192.168.7.10", range_end="192.168.7.20"),
-        ])
+        DHCPScope.objects.bulk_create(
+            [
+                DHCPScope(device=device, name="A", range_start="192.168.5.10", range_end="192.168.5.20"),
+                DHCPScope(device=device, name="B", range_start="192.168.6.10", range_end="192.168.6.20"),
+                DHCPScope(device=device, name="C", range_start="192.168.7.10", range_end="192.168.7.20"),
+            ]
+        )
         cls.create_data = [
             {"device": device.pk, "name": "D", "range_start": "192.168.8.10", "range_end": "192.168.8.20"},
-            {"device": device.pk, "name": "E", "range_start": "192.168.9.10", "range_end": "192.168.9.20", "backend": "kea"},
-            {"device": device.pk, "name": "F", "range_start": "192.168.10.10", "range_end": "192.168.10.20", "gateway": "192.168.10.1"},
+            {
+                "device": device.pk,
+                "name": "E",
+                "range_start": "192.168.9.10",
+                "range_end": "192.168.9.20",
+                "backend": "kea",
+            },
+            {
+                "device": device.pk,
+                "name": "F",
+                "range_start": "192.168.10.10",
+                "range_end": "192.168.10.20",
+                "gateway": "192.168.10.1",
+            },
         ]
 
 
@@ -57,11 +78,13 @@ class DHCPReservationAPITest(_CRUD):
     def setUpTestData(cls):
         d = create_test_device("dhcp1")
         scope = DHCPScope.objects.create(device=d, name="A", range_start="192.168.5.10", range_end="192.168.5.250")
-        DHCPReservation.objects.bulk_create([
-            DHCPReservation(scope=scope, mac_address="aa:aa:aa:aa:aa:01", ip_address="192.168.5.11"),
-            DHCPReservation(scope=scope, mac_address="aa:aa:aa:aa:aa:02", ip_address="192.168.5.12"),
-            DHCPReservation(scope=scope, mac_address="aa:aa:aa:aa:aa:03", ip_address="192.168.5.13"),
-        ])
+        DHCPReservation.objects.bulk_create(
+            [
+                DHCPReservation(scope=scope, mac_address="aa:aa:aa:aa:aa:01", ip_address="192.168.5.11"),
+                DHCPReservation(scope=scope, mac_address="aa:aa:aa:aa:aa:02", ip_address="192.168.5.12"),
+                DHCPReservation(scope=scope, mac_address="aa:aa:aa:aa:aa:03", ip_address="192.168.5.13"),
+            ]
+        )
         cls.create_data = [
             {"scope": scope.pk, "mac_address": "bb:bb:bb:bb:bb:01", "ip_address": "192.168.5.21"},
             {"scope": scope.pk, "mac_address": "bb:bb:bb:bb:bb:02", "ip_address": "192.168.5.22", "hostname": "h2"},
@@ -78,11 +101,13 @@ class DHCPOptionAPITest(_CRUD):
     def setUpTestData(cls):
         d = create_test_device("dhcp1")
         scope = DHCPScope.objects.create(device=d, name="A", range_start="192.168.5.10", range_end="192.168.5.250")
-        DHCPOption.objects.bulk_create([
-            DHCPOption(scope=scope, number=6, value="192.168.5.1"),
-            DHCPOption(scope=scope, number=15, value="lab.local"),
-            DHCPOption(scope=scope, number=3, value="192.168.5.1"),
-        ])
+        DHCPOption.objects.bulk_create(
+            [
+                DHCPOption(scope=scope, number=6, value="192.168.5.1"),
+                DHCPOption(scope=scope, number=15, value="lab.local"),
+                DHCPOption(scope=scope, number=3, value="192.168.5.1"),
+            ]
+        )
         cls.create_data = [
             {"scope": scope.pk, "number": 42, "value": "192.168.5.2"},
             {"scope": scope.pk, "number": 66, "value": "tftp.lab"},
@@ -99,11 +124,13 @@ class DHCPBootEntryAPITest(_CRUD):
     def setUpTestData(cls):
         d = create_test_device("dhcp1")
         scope = DHCPScope.objects.create(device=d, name="A", range_start="192.168.5.10", range_end="192.168.5.250")
-        DHCPBootEntry.objects.bulk_create([
-            DHCPBootEntry(scope=scope, client_arch=0, boot_file="netboot.xyz.kpxe"),
-            DHCPBootEntry(scope=scope, client_arch=6, boot_file="grubia32.efi"),
-            DHCPBootEntry(scope=scope, client_arch=7, boot_file="grubx64.efi"),
-        ])
+        DHCPBootEntry.objects.bulk_create(
+            [
+                DHCPBootEntry(scope=scope, client_arch=0, boot_file="netboot.xyz.kpxe"),
+                DHCPBootEntry(scope=scope, client_arch=6, boot_file="grubia32.efi"),
+                DHCPBootEntry(scope=scope, client_arch=7, boot_file="grubx64.efi"),
+            ]
+        )
         cls.create_data = [
             {"scope": scope.pk, "client_arch": 9, "boot_file": "grubx64.efi"},
             {"scope": scope.pk, "client_arch": 11, "boot_file": "grubaa64.efi", "tftp_server": "10.0.0.9"},
@@ -119,11 +146,13 @@ class DHCPv6SubnetAPITest(_CRUD):
     @classmethod
     def setUpTestData(cls):
         device = create_test_device("dhcp1")
-        DHCPv6Subnet.objects.bulk_create([
-            DHCPv6Subnet(device=device, name="A6"),
-            DHCPv6Subnet(device=device, name="B6"),
-            DHCPv6Subnet(device=device, name="C6"),
-        ])
+        DHCPv6Subnet.objects.bulk_create(
+            [
+                DHCPv6Subnet(device=device, name="A6"),
+                DHCPv6Subnet(device=device, name="B6"),
+                DHCPv6Subnet(device=device, name="C6"),
+            ]
+        )
         cls.create_data = [
             {"device": device.pk, "name": "D6"},
             {"device": device.pk, "name": "E6", "dns_servers": "fd00::1"},
@@ -140,11 +169,13 @@ class DHCPv6ReservationAPITest(_CRUD):
     def setUpTestData(cls):
         d = create_test_device("dhcp1")
         subnet = DHCPv6Subnet.objects.create(device=d, name="A6")
-        DHCPv6Reservation.objects.bulk_create([
-            DHCPv6Reservation(subnet=subnet, duid="00:01:aa:01", ip_address="fd00:92:d::11"),
-            DHCPv6Reservation(subnet=subnet, duid="00:01:aa:02", ip_address="fd00:92:d::12"),
-            DHCPv6Reservation(subnet=subnet, duid="00:01:aa:03", ip_address="fd00:92:d::13"),
-        ])
+        DHCPv6Reservation.objects.bulk_create(
+            [
+                DHCPv6Reservation(subnet=subnet, duid="00:01:aa:01", ip_address="fd00:92:d::11"),
+                DHCPv6Reservation(subnet=subnet, duid="00:01:aa:02", ip_address="fd00:92:d::12"),
+                DHCPv6Reservation(subnet=subnet, duid="00:01:aa:03", ip_address="fd00:92:d::13"),
+            ]
+        )
         cls.create_data = [
             {"subnet": subnet.pk, "duid": "00:01:bb:01", "ip_address": "fd00:92:d::21"},
             {"subnet": subnet.pk, "duid": "00:01:bb:02", "ip_address": "fd00:92:d::22", "hostname": "h2"},
@@ -161,11 +192,13 @@ class DHCPv6PDPoolAPITest(_CRUD):
     def setUpTestData(cls):
         d = create_test_device("dhcp1")
         subnet = DHCPv6Subnet.objects.create(device=d, name="A6")
-        DHCPv6PDPool.objects.bulk_create([
-            DHCPv6PDPool(subnet=subnet, prefix="fd00:92:d::/56", prefix_len=56, delegated_len=64),
-            DHCPv6PDPool(subnet=subnet, prefix="fd00:92:e::/56", prefix_len=56, delegated_len=64),
-            DHCPv6PDPool(subnet=subnet, prefix="fd00:92:f::/56", prefix_len=56, delegated_len=64),
-        ])
+        DHCPv6PDPool.objects.bulk_create(
+            [
+                DHCPv6PDPool(subnet=subnet, prefix="fd00:92:d::/56", prefix_len=56, delegated_len=64),
+                DHCPv6PDPool(subnet=subnet, prefix="fd00:92:e::/56", prefix_len=56, delegated_len=64),
+                DHCPv6PDPool(subnet=subnet, prefix="fd00:92:f::/56", prefix_len=56, delegated_len=64),
+            ]
+        )
         cls.create_data = [
             {"subnet": subnet.pk, "prefix": "fd00:93:a::/56", "prefix_len": 56, "delegated_len": 64},
             {"subnet": subnet.pk, "prefix": "fd00:93:b::/56", "prefix_len": 56, "delegated_len": 60},
@@ -181,11 +214,13 @@ class DHCPv6PeerAPITest(_CRUD):
     @classmethod
     def setUpTestData(cls):
         device = create_test_device("dhcp1")
-        DHCPv6Peer.objects.bulk_create([
-            DHCPv6Peer(device=device, name="ha1", url="https://[fd00::1]:8000/"),
-            DHCPv6Peer(device=device, name="ha2", url="https://[fd00::2]:8000/", role="secondary"),
-            DHCPv6Peer(device=device, name="ha3", url="https://[fd00::3]:8000/", role="standby"),
-        ])
+        DHCPv6Peer.objects.bulk_create(
+            [
+                DHCPv6Peer(device=device, name="ha1", url="https://[fd00::1]:8000/"),
+                DHCPv6Peer(device=device, name="ha2", url="https://[fd00::2]:8000/", role="secondary"),
+                DHCPv6Peer(device=device, name="ha3", url="https://[fd00::3]:8000/", role="standby"),
+            ]
+        )
         cls.create_data = [
             {"device": device.pk, "name": "ha4", "peer_url": "https://[fd00::4]:8000/"},
             {"device": device.pk, "name": "ha5", "peer_url": "https://[fd00::5]:8000/", "role": "secondary"},

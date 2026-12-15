@@ -1,14 +1,27 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """FilterSet tests against a real DB (no mocks)."""
+
 from django.test import TestCase
 from utilities.testing import create_test_device
 from netbox_dhcp.filtersets import (
-    DHCPBootEntryFilterSet, DHCPOptionFilterSet, DHCPReservationFilterSet, DHCPScopeFilterSet,
-    DHCPv6PDPoolFilterSet, DHCPv6PeerFilterSet, DHCPv6ReservationFilterSet, DHCPv6SubnetFilterSet,
+    DHCPBootEntryFilterSet,
+    DHCPOptionFilterSet,
+    DHCPReservationFilterSet,
+    DHCPScopeFilterSet,
+    DHCPv6PDPoolFilterSet,
+    DHCPv6PeerFilterSet,
+    DHCPv6ReservationFilterSet,
+    DHCPv6SubnetFilterSet,
 )
 from netbox_dhcp.models import (
-    DHCPBootEntry, DHCPOption, DHCPReservation, DHCPScope,
-    DHCPv6PDPool, DHCPv6Peer, DHCPv6Reservation, DHCPv6Subnet,
+    DHCPBootEntry,
+    DHCPOption,
+    DHCPReservation,
+    DHCPScope,
+    DHCPv6PDPool,
+    DHCPv6Peer,
+    DHCPv6Reservation,
+    DHCPv6Subnet,
 )
 
 
@@ -19,10 +32,22 @@ class DHCPScopeFilterSetTest(TestCase):
     def setUpTestData(cls):
         cls.d1 = create_test_device("dhcp1")
         cls.d2 = create_test_device("dhcp2")
-        DHCPScope.objects.create(device=cls.d1, name="HOME", interface_name="HOME_HOSTS",
-                                 range_start="192.168.5.10", range_end="192.168.5.20", backend="isc")
-        DHCPScope.objects.create(device=cls.d1, name="IOT", interface_name="IOT",
-                                 range_start="192.168.4.10", range_end="192.168.4.20", backend="kea")
+        DHCPScope.objects.create(
+            device=cls.d1,
+            name="HOME",
+            interface_name="HOME_HOSTS",
+            range_start="192.168.5.10",
+            range_end="192.168.5.20",
+            backend="isc",
+        )
+        DHCPScope.objects.create(
+            device=cls.d1,
+            name="IOT",
+            interface_name="IOT",
+            range_start="192.168.4.10",
+            range_end="192.168.4.20",
+            backend="kea",
+        )
         DHCPScope.objects.create(device=cls.d2, name="LAB", range_start="192.168.9.10", range_end="192.168.9.20")
 
     def test_device_id(self):
@@ -43,7 +68,9 @@ class DHCPReservationFilterSetTest(TestCase):
         d = create_test_device("dhcp1")
         cls.s1 = DHCPScope.objects.create(device=d, name="A", range_start="192.168.5.10", range_end="192.168.5.250")
         cls.s2 = DHCPScope.objects.create(device=d, name="B", range_start="192.168.6.10", range_end="192.168.6.250")
-        DHCPReservation.objects.create(scope=cls.s1, mac_address="aa:aa:aa:aa:aa:01", ip_address="192.168.5.11", hostname="nas")
+        DHCPReservation.objects.create(
+            scope=cls.s1, mac_address="aa:aa:aa:aa:aa:01", ip_address="192.168.5.11", hostname="nas"
+        )
         DHCPReservation.objects.create(scope=cls.s1, mac_address="aa:aa:aa:aa:aa:02", ip_address="192.168.5.12")
         DHCPReservation.objects.create(scope=cls.s2, mac_address="aa:aa:aa:aa:aa:03", ip_address="192.168.6.11")
 
