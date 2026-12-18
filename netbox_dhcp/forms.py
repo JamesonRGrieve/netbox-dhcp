@@ -9,6 +9,7 @@ from utilities.forms.fields import (
     TagFilterField,
 )
 from utilities.forms.rendering import FieldSet
+
 from .choices import DHCPBackendChoices, DHCPv6PeerRoleChoices
 from .models import (
     DHCPBootEntry,
@@ -35,7 +36,7 @@ class DHCPScopeForm(NetBoxModelForm):
 
     class Meta:
         model = DHCPScope
-        fields = [
+        fields = (
             "device",
             "name",
             "interface_name",
@@ -51,7 +52,7 @@ class DHCPScopeForm(NetBoxModelForm):
             "enabled",
             "description",
             "tags",
-        ]
+        )
 
 
 class DHCPReservationForm(NetBoxModelForm):
@@ -59,7 +60,7 @@ class DHCPReservationForm(NetBoxModelForm):
 
     class Meta:
         model = DHCPReservation
-        fields = ["scope", "mac_address", "ip_address", "hostname", "description", "tags"]
+        fields = ("scope", "mac_address", "ip_address", "hostname", "description", "tags")
 
 
 class DHCPOptionForm(NetBoxModelForm):
@@ -67,7 +68,7 @@ class DHCPOptionForm(NetBoxModelForm):
 
     class Meta:
         model = DHCPOption
-        fields = ["scope", "number", "value", "tags"]
+        fields = ("scope", "number", "value", "tags")
 
 
 class DHCPBootEntryForm(NetBoxModelForm):
@@ -75,7 +76,7 @@ class DHCPBootEntryForm(NetBoxModelForm):
 
     class Meta:
         model = DHCPBootEntry
-        fields = ["scope", "client_arch", "boot_file", "tftp_server", "description", "tags"]
+        fields = ("scope", "client_arch", "boot_file", "tftp_server", "description", "tags")
 
 
 class DHCPScopeFilterForm(NetBoxModelFilterSetForm):
@@ -117,7 +118,7 @@ class DHCPv6SubnetForm(NetBoxModelForm):
 
     class Meta:
         model = DHCPv6Subnet
-        fields = [
+        fields = (
             "device",
             "name",
             "prefix",
@@ -127,7 +128,7 @@ class DHCPv6SubnetForm(NetBoxModelForm):
             "domain_search",
             "enabled",
             "tags",
-        ]
+        )
 
 
 class DHCPv6ReservationForm(NetBoxModelForm):
@@ -135,7 +136,7 @@ class DHCPv6ReservationForm(NetBoxModelForm):
 
     class Meta:
         model = DHCPv6Reservation
-        fields = ["subnet", "duid", "ip_address", "hostname", "description", "tags"]
+        fields = ("subnet", "duid", "ip_address", "hostname", "description", "tags")
 
 
 class DHCPv6PDPoolForm(NetBoxModelForm):
@@ -143,7 +144,7 @@ class DHCPv6PDPoolForm(NetBoxModelForm):
 
     class Meta:
         model = DHCPv6PDPool
-        fields = ["subnet", "prefix", "prefix_len", "delegated_len", "description", "tags"]
+        fields = ("subnet", "prefix", "prefix_len", "delegated_len", "description", "tags")
 
 
 class DHCPv6PeerForm(NetBoxModelForm):
@@ -151,7 +152,7 @@ class DHCPv6PeerForm(NetBoxModelForm):
 
     class Meta:
         model = DHCPv6Peer
-        fields = ["device", "name", "url", "role", "tags"]
+        fields = ("device", "name", "url", "role", "tags")
 
 
 class DHCPv6SubnetFilterForm(NetBoxModelFilterSetForm):

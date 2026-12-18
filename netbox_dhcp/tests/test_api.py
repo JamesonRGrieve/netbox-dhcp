@@ -2,8 +2,10 @@
 """REST API CRUD tests against a real DB + real API client (no mocks)."""
 
 import unittest
+from typing import Any, ClassVar
 
 from utilities.testing import APIViewTestCases, create_test_device
+
 from netbox_dhcp.models import (
     DHCPBootEntry,
     DHCPOption,
@@ -37,8 +39,8 @@ class _CRUD(
 
 class DHCPScopeAPITest(_CRUD):
     model = DHCPScope
-    brief_fields = ["device", "display", "id", "name", "url"]
-    bulk_update_data = {"enabled": False}
+    brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url"]
+    bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
     def setUpTestData(cls):
@@ -71,8 +73,8 @@ class DHCPScopeAPITest(_CRUD):
 
 class DHCPReservationAPITest(_CRUD):
     model = DHCPReservation
-    brief_fields = ["display", "id", "ip_address", "mac_address", "url"]
-    bulk_update_data = {"hostname": "bulk"}
+    brief_fields: ClassVar[Any] = ["display", "id", "ip_address", "mac_address", "url"]
+    bulk_update_data: ClassVar[Any] = {"hostname": "bulk"}
 
     @classmethod
     def setUpTestData(cls):
@@ -94,8 +96,8 @@ class DHCPReservationAPITest(_CRUD):
 
 class DHCPOptionAPITest(_CRUD):
     model = DHCPOption
-    brief_fields = ["display", "id", "number", "url", "value"]
-    bulk_update_data = {"value": "bulk"}
+    brief_fields: ClassVar[Any] = ["display", "id", "number", "url", "value"]
+    bulk_update_data: ClassVar[Any] = {"value": "bulk"}
 
     @classmethod
     def setUpTestData(cls):
@@ -117,8 +119,8 @@ class DHCPOptionAPITest(_CRUD):
 
 class DHCPBootEntryAPITest(_CRUD):
     model = DHCPBootEntry
-    brief_fields = ["boot_file", "client_arch", "display", "id", "url"]
-    bulk_update_data = {"tftp_server": "10.0.0.9"}
+    brief_fields: ClassVar[Any] = ["boot_file", "client_arch", "display", "id", "url"]
+    bulk_update_data: ClassVar[Any] = {"tftp_server": "10.0.0.9"}
 
     @classmethod
     def setUpTestData(cls):
@@ -140,8 +142,8 @@ class DHCPBootEntryAPITest(_CRUD):
 
 class DHCPv6SubnetAPITest(_CRUD):
     model = DHCPv6Subnet
-    brief_fields = ["device", "display", "id", "name", "url"]
-    bulk_update_data = {"enabled": False}
+    brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url"]
+    bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
     def setUpTestData(cls):
@@ -162,8 +164,8 @@ class DHCPv6SubnetAPITest(_CRUD):
 
 class DHCPv6ReservationAPITest(_CRUD):
     model = DHCPv6Reservation
-    brief_fields = ["display", "duid", "id", "ip_address", "url"]
-    bulk_update_data = {"hostname": "bulk"}
+    brief_fields: ClassVar[Any] = ["display", "duid", "id", "ip_address", "url"]
+    bulk_update_data: ClassVar[Any] = {"hostname": "bulk"}
 
     @classmethod
     def setUpTestData(cls):
@@ -185,8 +187,8 @@ class DHCPv6ReservationAPITest(_CRUD):
 
 class DHCPv6PDPoolAPITest(_CRUD):
     model = DHCPv6PDPool
-    brief_fields = ["delegated_len", "display", "id", "prefix", "url"]
-    bulk_update_data = {"delegated_len": 60}
+    brief_fields: ClassVar[Any] = ["delegated_len", "display", "id", "prefix", "url"]
+    bulk_update_data: ClassVar[Any] = {"delegated_len": 60}
 
     @classmethod
     def setUpTestData(cls):
@@ -208,8 +210,8 @@ class DHCPv6PDPoolAPITest(_CRUD):
 
 class DHCPv6PeerAPITest(_CRUD):
     model = DHCPv6Peer
-    brief_fields = ["device", "display", "id", "name", "url"]
-    bulk_update_data = {"role": "backup"}
+    brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url"]
+    bulk_update_data: ClassVar[Any] = {"role": "backup"}
 
     @classmethod
     def setUpTestData(cls):

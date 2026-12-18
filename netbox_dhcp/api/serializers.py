@@ -2,6 +2,7 @@
 from dcim.api.serializers import DeviceSerializer
 from netbox.api.serializers import NetBoxModelSerializer
 from rest_framework import serializers
+
 from ..models import (
     DHCPBootEntry,
     DHCPOption,
@@ -20,7 +21,7 @@ class DHCPScopeSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DHCPScope
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -42,8 +43,8 @@ class DHCPScopeSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "device", "name"]
+        )
+        brief_fields = ("id", "url", "display", "device", "name")
 
 
 class DHCPReservationSerializer(NetBoxModelSerializer):
@@ -52,7 +53,7 @@ class DHCPReservationSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DHCPReservation
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -65,8 +66,8 @@ class DHCPReservationSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "mac_address", "ip_address"]
+        )
+        brief_fields = ("id", "url", "display", "mac_address", "ip_address")
 
 
 class DHCPOptionSerializer(NetBoxModelSerializer):
@@ -75,7 +76,7 @@ class DHCPOptionSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DHCPOption
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -86,8 +87,8 @@ class DHCPOptionSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "number", "value"]
+        )
+        brief_fields = ("id", "url", "display", "number", "value")
 
 
 class DHCPBootEntrySerializer(NetBoxModelSerializer):
@@ -96,7 +97,7 @@ class DHCPBootEntrySerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DHCPBootEntry
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -109,8 +110,8 @@ class DHCPBootEntrySerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "client_arch", "boot_file"]
+        )
+        brief_fields = ("id", "url", "display", "client_arch", "boot_file")
 
 
 class DHCPv6SubnetSerializer(NetBoxModelSerializer):
@@ -119,7 +120,7 @@ class DHCPv6SubnetSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DHCPv6Subnet
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -135,8 +136,8 @@ class DHCPv6SubnetSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "device", "name"]
+        )
+        brief_fields = ("id", "url", "display", "device", "name")
 
 
 class DHCPv6ReservationSerializer(NetBoxModelSerializer):
@@ -145,7 +146,7 @@ class DHCPv6ReservationSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DHCPv6Reservation
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -158,8 +159,8 @@ class DHCPv6ReservationSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "duid", "ip_address"]
+        )
+        brief_fields = ("id", "url", "display", "duid", "ip_address")
 
 
 class DHCPv6PDPoolSerializer(NetBoxModelSerializer):
@@ -168,7 +169,7 @@ class DHCPv6PDPoolSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DHCPv6PDPool
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -181,8 +182,8 @@ class DHCPv6PDPoolSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "prefix", "delegated_len"]
+        )
+        brief_fields = ("id", "url", "display", "prefix", "delegated_len")
 
 
 class DHCPv6PeerSerializer(NetBoxModelSerializer):
@@ -194,7 +195,7 @@ class DHCPv6PeerSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DHCPv6Peer
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -206,5 +207,5 @@ class DHCPv6PeerSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "device", "name"]
+        )
+        brief_fields = ("id", "url", "display", "device", "name")

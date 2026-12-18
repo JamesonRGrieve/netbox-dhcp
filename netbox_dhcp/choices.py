@@ -11,12 +11,12 @@ class DHCPBackendChoices(ChoiceSet):
     KEA = "kea"
     DNSMASQ = "dnsmasq"
     OTHER = "other"
-    CHOICES = [
+    CHOICES = (
         (ISC, "ISC dhcpd"),
         (KEA, "Kea"),
         (DNSMASQ, "dnsmasq"),
         (OTHER, "Other"),
-    ]
+    )
 
 
 class DHCPv6PeerRoleChoices(ChoiceSet):
@@ -26,9 +26,9 @@ class DHCPv6PeerRoleChoices(ChoiceSet):
     SECONDARY = "secondary"
     STANDBY = "standby"
     BACKUP = "backup"
-    CHOICES = [
+    CHOICES = (
         (PRIMARY, "Primary"),
         (SECONDARY, "Secondary"),
         (STANDBY, "Standby"),
         (BACKUP, "Backup"),
-    ]
+    )

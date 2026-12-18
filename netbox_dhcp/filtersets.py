@@ -3,6 +3,7 @@ import django_filters
 from dcim.models import Device
 from django.db.models import Q
 from netbox.filtersets import NetBoxModelFilterSet
+
 from .choices import DHCPBackendChoices, DHCPv6PeerRoleChoices
 from .models import (
     DHCPBootEntry,
@@ -24,7 +25,7 @@ class DHCPScopeFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = DHCPScope
-        fields = ["id", "name", "interface_name", "enabled", "domain_name"]
+        fields = ("id", "name", "interface_name", "enabled", "domain_name")
 
     def search(self, queryset, name, value):
         return queryset.filter(
@@ -42,7 +43,7 @@ class DHCPReservationFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = DHCPReservation
-        fields = ["id", "mac_address", "ip_address", "hostname"]
+        fields = ("id", "mac_address", "ip_address", "hostname")
 
     def search(self, queryset, name, value):
         return queryset.filter(
@@ -57,7 +58,7 @@ class DHCPOptionFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = DHCPOption
-        fields = ["id", "number", "value"]
+        fields = ("id", "number", "value")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(value__icontains=value))
@@ -70,7 +71,7 @@ class DHCPBootEntryFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = DHCPBootEntry
-        fields = ["id", "client_arch", "boot_file", "tftp_server"]
+        fields = ("id", "client_arch", "boot_file", "tftp_server")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(boot_file__icontains=value) | Q(tftp_server__icontains=value))
@@ -83,7 +84,7 @@ class DHCPv6SubnetFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = DHCPv6Subnet
-        fields = ["id", "name", "interface_name", "enabled"]
+        fields = ("id", "name", "interface_name", "enabled")
 
     def search(self, queryset, name, value):
         return queryset.filter(
@@ -98,7 +99,7 @@ class DHCPv6ReservationFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = DHCPv6Reservation
-        fields = ["id", "duid", "ip_address", "hostname"]
+        fields = ("id", "duid", "ip_address", "hostname")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(duid__icontains=value) | Q(ip_address__icontains=value) | Q(hostname__icontains=value))
@@ -111,7 +112,7 @@ class DHCPv6PDPoolFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = DHCPv6PDPool
-        fields = ["id", "prefix", "prefix_len", "delegated_len"]
+        fields = ("id", "prefix", "prefix_len", "delegated_len")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(prefix__icontains=value) | Q(description__icontains=value))
@@ -125,7 +126,7 @@ class DHCPv6PeerFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = DHCPv6Peer
-        fields = ["id", "name", "url"]
+        fields = ("id", "name", "url")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(name__icontains=value) | Q(url__icontains=value))
