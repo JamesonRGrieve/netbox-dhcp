@@ -141,6 +141,7 @@ class DHCPBootEntry(NetBoxModel):
     class Meta:
         ordering: ClassVar[list[str]] = ["scope", "client_arch"]
         verbose_name = "DHCP Boot Entry"
+        verbose_name_plural = "DHCP Boot Entries"
         constraints = (
             models.UniqueConstraint(fields=["scope", "client_arch"], name="netbox_dhcp_bootentry_unique_scope_arch"),
         )
