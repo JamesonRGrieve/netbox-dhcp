@@ -2,6 +2,7 @@
 """DHCP server model: a scope (pool) served by a device, its static reservations, and options."""
 
 from ipaddress import ip_address
+from typing import ClassVar
 
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -44,7 +45,7 @@ class DHCPScope(NetBoxModel):
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        ordering = ("device", "name")
+        ordering: ClassVar[list[str]] = ["device", "name"]
         verbose_name = "DHCP Scope"
         constraints = (models.UniqueConstraint(fields=["device", "name"], name="netbox_dhcp_scope_unique_device_name"),)
 
@@ -77,7 +78,7 @@ class DHCPReservation(NetBoxModel):
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        ordering = ("scope", "ip_address")
+        ordering: ClassVar[list[str]] = ["scope", "ip_address"]
         verbose_name = "DHCP Reservation"
         constraints = (
             models.UniqueConstraint(fields=["scope", "mac_address"], name="netbox_dhcp_reservation_unique_scope_mac"),
@@ -98,7 +99,7 @@ class DHCPOption(NetBoxModel):
     value = models.CharField(max_length=255)
 
     class Meta:
-        ordering = ("scope", "number")
+        ordering: ClassVar[list[str]] = ["scope", "number"]
         verbose_name = "DHCP Option"
         constraints = (
             models.UniqueConstraint(fields=["scope", "number"], name="netbox_dhcp_option_unique_scope_number"),
@@ -138,7 +139,7 @@ class DHCPBootEntry(NetBoxModel):
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        ordering = ("scope", "client_arch")
+        ordering: ClassVar[list[str]] = ["scope", "client_arch"]
         verbose_name = "DHCP Boot Entry"
         constraints = (
             models.UniqueConstraint(fields=["scope", "client_arch"], name="netbox_dhcp_bootentry_unique_scope_arch"),
@@ -178,7 +179,7 @@ class DHCPv6Subnet(NetBoxModel):
     enabled = models.BooleanField(default=True)
 
     class Meta:
-        ordering = ("device", "name")
+        ordering: ClassVar[list[str]] = ["device", "name"]
         verbose_name = "DHCPv6 Subnet"
         constraints = (
             models.UniqueConstraint(fields=["device", "name"], name="netbox_dhcp_v6subnet_unique_device_name"),
@@ -201,7 +202,7 @@ class DHCPv6Reservation(NetBoxModel):
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        ordering = ("subnet", "duid")
+        ordering: ClassVar[list[str]] = ["subnet", "duid"]
         verbose_name = "DHCPv6 Reservation"
         constraints = (
             models.UniqueConstraint(fields=["subnet", "duid"], name="netbox_dhcp_v6reservation_unique_subnet_duid"),
@@ -224,7 +225,7 @@ class DHCPv6PDPool(NetBoxModel):
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        ordering = ("subnet", "prefix")
+        ordering: ClassVar[list[str]] = ["subnet", "prefix"]
         verbose_name = "DHCPv6 PD Pool"
 
     def __str__(self):
@@ -248,7 +249,7 @@ class DHCPv6Peer(NetBoxModel):
     role = models.CharField(max_length=16, choices=DHCPv6PeerRoleChoices, default=DHCPv6PeerRoleChoices.PRIMARY)
 
     class Meta:
-        ordering = ("device", "name")
+        ordering: ClassVar[list[str]] = ["device", "name"]
         verbose_name = "DHCPv6 Peer"
         constraints = (
             models.UniqueConstraint(fields=["device", "name"], name="netbox_dhcp_v6peer_unique_device_name"),
