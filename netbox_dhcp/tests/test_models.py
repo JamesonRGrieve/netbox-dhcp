@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from dcim.models import Device
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.utils import IntegrityError
@@ -22,6 +23,8 @@ from netbox_dhcp.models import (
 
 
 class DHCPScopeModelTest(TestCase):
+    device: Device
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("dhcp1")
@@ -62,6 +65,8 @@ class DHCPScopeModelTest(TestCase):
 
 
 class DHCPReservationModelTest(TestCase):
+    scope: DHCPScope
+
     @classmethod
     def setUpTestData(cls) -> None:
         d = create_test_device("dhcp1")
@@ -83,6 +88,8 @@ class DHCPReservationModelTest(TestCase):
 
 
 class DHCPOptionModelTest(TestCase):
+    scope: DHCPScope
+
     @classmethod
     def setUpTestData(cls) -> None:
         d = create_test_device("dhcp1")
@@ -104,6 +111,8 @@ class DHCPOptionModelTest(TestCase):
 
 
 class DHCPBootEntryModelTest(TestCase):
+    scope: DHCPScope
+
     @classmethod
     def setUpTestData(cls) -> None:
         d = create_test_device("dhcp1")
@@ -129,6 +138,8 @@ class DHCPBootEntryModelTest(TestCase):
 
 
 class DHCPv6SubnetModelTest(TestCase):
+    device: Device
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("dhcp1")
@@ -145,6 +156,8 @@ class DHCPv6SubnetModelTest(TestCase):
 
 
 class DHCPv6ReservationModelTest(TestCase):
+    subnet: DHCPv6Subnet
+
     @classmethod
     def setUpTestData(cls) -> None:
         d = create_test_device("dhcp1")
@@ -165,6 +178,8 @@ class DHCPv6ReservationModelTest(TestCase):
 
 
 class DHCPv6PDPoolModelTest(TestCase):
+    subnet: DHCPv6Subnet
+
     @classmethod
     def setUpTestData(cls) -> None:
         d = create_test_device("dhcp1")
@@ -183,6 +198,8 @@ class DHCPv6PDPoolModelTest(TestCase):
 
 
 class DHCPv6PeerModelTest(TestCase):
+    device: Device
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("dhcp1")

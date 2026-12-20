@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from __future__ import annotations
 
-from django.urls import path
+from django.urls import URLPattern, path
 from netbox.views.generic import ObjectChangeLogView, ObjectJournalView
 
 from . import models, views
 
-urlpatterns = [
+urlpatterns: list[URLPattern] = [
     # Scopes
     path("scopes/", views.DHCPScopeListView.as_view(), name="dhcpscope_list"),
     path("scopes/add/", views.DHCPScopeEditView.as_view(), name="dhcpscope_add"),

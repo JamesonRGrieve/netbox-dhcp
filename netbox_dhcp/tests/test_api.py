@@ -39,6 +39,7 @@ class _CRUD(
 
 class DHCPScopeAPITest(_CRUD):
     model = DHCPScope
+    create_data: ClassVar[Any]
     brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url"]
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 
@@ -73,6 +74,7 @@ class DHCPScopeAPITest(_CRUD):
 
 class DHCPReservationAPITest(_CRUD):
     model = DHCPReservation
+    create_data: ClassVar[Any]
     brief_fields: ClassVar[Any] = ["display", "id", "ip_address", "mac_address", "url"]
     bulk_update_data: ClassVar[Any] = {"hostname": "bulk"}
 
@@ -96,6 +98,7 @@ class DHCPReservationAPITest(_CRUD):
 
 class DHCPOptionAPITest(_CRUD):
     model = DHCPOption
+    create_data: ClassVar[Any]
     brief_fields: ClassVar[Any] = ["display", "id", "number", "url", "value"]
     bulk_update_data: ClassVar[Any] = {"value": "bulk"}
 
@@ -119,6 +122,7 @@ class DHCPOptionAPITest(_CRUD):
 
 class DHCPBootEntryAPITest(_CRUD):
     model = DHCPBootEntry
+    create_data: ClassVar[Any]
     brief_fields: ClassVar[Any] = ["boot_file", "client_arch", "display", "id", "url"]
     bulk_update_data: ClassVar[Any] = {"tftp_server": "10.0.0.9"}
 
@@ -142,6 +146,7 @@ class DHCPBootEntryAPITest(_CRUD):
 
 class DHCPv6SubnetAPITest(_CRUD):
     model = DHCPv6Subnet
+    create_data: ClassVar[Any]
     brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url"]
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 
@@ -164,6 +169,7 @@ class DHCPv6SubnetAPITest(_CRUD):
 
 class DHCPv6ReservationAPITest(_CRUD):
     model = DHCPv6Reservation
+    create_data: ClassVar[Any]
     brief_fields: ClassVar[Any] = ["display", "duid", "id", "ip_address", "url"]
     bulk_update_data: ClassVar[Any] = {"hostname": "bulk"}
 
@@ -187,6 +193,7 @@ class DHCPv6ReservationAPITest(_CRUD):
 
 class DHCPv6PDPoolAPITest(_CRUD):
     model = DHCPv6PDPool
+    create_data: ClassVar[Any]
     brief_fields: ClassVar[Any] = ["delegated_len", "display", "id", "prefix", "url"]
     bulk_update_data: ClassVar[Any] = {"delegated_len": 60}
 
@@ -210,6 +217,7 @@ class DHCPv6PDPoolAPITest(_CRUD):
 
 class DHCPv6PeerAPITest(_CRUD):
     model = DHCPv6Peer
+    create_data: ClassVar[Any]
     brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url"]
     bulk_update_data: ClassVar[Any] = {"role": "backup"}
 

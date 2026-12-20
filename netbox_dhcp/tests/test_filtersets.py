@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from dcim.models import Device
 from django.test import TestCase
 from utilities.querysets import RestrictedQuerySet
 from utilities.testing import create_test_device
@@ -30,6 +31,9 @@ from netbox_dhcp.models import (
 
 
 class DHCPScopeFilterSetTest(TestCase):
+    d1: Device
+    d2: Device
+
     queryset: RestrictedQuerySet[DHCPScope, DHCPScope] = DHCPScope.objects.all()
 
     @classmethod
@@ -65,6 +69,9 @@ class DHCPScopeFilterSetTest(TestCase):
 
 
 class DHCPReservationFilterSetTest(TestCase):
+    s1: DHCPScope
+    s2: DHCPScope
+
     queryset: RestrictedQuerySet[DHCPReservation, DHCPReservation] = DHCPReservation.objects.all()
 
     @classmethod
@@ -86,6 +93,9 @@ class DHCPReservationFilterSetTest(TestCase):
 
 
 class DHCPOptionFilterSetTest(TestCase):
+    s1: DHCPScope
+    s2: DHCPScope
+
     queryset: RestrictedQuerySet[DHCPOption, DHCPOption] = DHCPOption.objects.all()
 
     @classmethod
@@ -105,6 +115,9 @@ class DHCPOptionFilterSetTest(TestCase):
 
 
 class DHCPBootEntryFilterSetTest(TestCase):
+    s1: DHCPScope
+    s2: DHCPScope
+
     queryset: RestrictedQuerySet[DHCPBootEntry, DHCPBootEntry] = DHCPBootEntry.objects.all()
 
     @classmethod
@@ -124,6 +137,9 @@ class DHCPBootEntryFilterSetTest(TestCase):
 
 
 class DHCPv6SubnetFilterSetTest(TestCase):
+    d1: Device
+    d2: Device
+
     queryset: RestrictedQuerySet[DHCPv6Subnet, DHCPv6Subnet] = DHCPv6Subnet.objects.all()
 
     @classmethod
@@ -142,6 +158,9 @@ class DHCPv6SubnetFilterSetTest(TestCase):
 
 
 class DHCPv6ReservationFilterSetTest(TestCase):
+    s1: DHCPv6Subnet
+    s2: DHCPv6Subnet
+
     queryset: RestrictedQuerySet[DHCPv6Reservation, DHCPv6Reservation] = DHCPv6Reservation.objects.all()
 
     @classmethod
@@ -161,6 +180,9 @@ class DHCPv6ReservationFilterSetTest(TestCase):
 
 
 class DHCPv6PDPoolFilterSetTest(TestCase):
+    s1: DHCPv6Subnet
+    s2: DHCPv6Subnet
+
     queryset: RestrictedQuerySet[DHCPv6PDPool, DHCPv6PDPool] = DHCPv6PDPool.objects.all()
 
     @classmethod
@@ -180,6 +202,9 @@ class DHCPv6PDPoolFilterSetTest(TestCase):
 
 
 class DHCPv6PeerFilterSetTest(TestCase):
+    d1: Device
+    d2: Device
+
     queryset: RestrictedQuerySet[DHCPv6Peer, DHCPv6Peer] = DHCPv6Peer.objects.all()
 
     @classmethod

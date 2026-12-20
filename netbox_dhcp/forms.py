@@ -40,7 +40,7 @@ class DHCPScopeForm(NetBoxModelForm):
 
     class Meta:
         model = DHCPScope
-        fields = (
+        fields: tuple[str, ...] = (
             "device",
             "name",
             "interface_name",

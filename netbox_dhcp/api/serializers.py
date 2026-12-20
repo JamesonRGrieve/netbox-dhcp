@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from __future__ import annotations
 
-from typing import ClassVar
+from typing import Any
 
 from dcim.api.serializers import DeviceSerializer
 from netbox.api.serializers import NetBoxModelSerializer
@@ -27,7 +27,7 @@ class DHCPScopeSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DHCPScope
-        fields = (
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -50,7 +50,7 @@ class DHCPScopeSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields: ClassVar[tuple[str, ...]] = ("id", "url", "display", "device", "name")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "device", "name")
 
 
 class DHCPReservationSerializer(NetBoxModelSerializer):
@@ -61,7 +61,7 @@ class DHCPReservationSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DHCPReservation
-        fields: ClassVar[tuple[str, ...]] = (
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -75,7 +75,7 @@ class DHCPReservationSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields: ClassVar[tuple[str, ...]] = ("id", "url", "display", "mac_address", "ip_address")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "mac_address", "ip_address")
 
 
 class DHCPOptionSerializer(NetBoxModelSerializer):
@@ -86,7 +86,7 @@ class DHCPOptionSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DHCPOption
-        fields: ClassVar[tuple[str, ...]] = (
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -98,7 +98,7 @@ class DHCPOptionSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields: ClassVar[tuple[str, ...]] = ("id", "url", "display", "number", "value")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "number", "value")
 
 
 class DHCPBootEntrySerializer(NetBoxModelSerializer):
@@ -109,7 +109,7 @@ class DHCPBootEntrySerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DHCPBootEntry
-        fields: ClassVar[tuple[str, ...]] = (
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -123,7 +123,7 @@ class DHCPBootEntrySerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields: ClassVar[tuple[str, ...]] = ("id", "url", "display", "client_arch", "boot_file")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "client_arch", "boot_file")
 
 
 class DHCPv6SubnetSerializer(NetBoxModelSerializer):
@@ -134,7 +134,7 @@ class DHCPv6SubnetSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DHCPv6Subnet
-        fields = (
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -151,7 +151,7 @@ class DHCPv6SubnetSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields: ClassVar[tuple[str, ...]] = ("id", "url", "display", "device", "name")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "device", "name")
 
 
 class DHCPv6ReservationSerializer(NetBoxModelSerializer):
@@ -162,7 +162,7 @@ class DHCPv6ReservationSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DHCPv6Reservation
-        fields: ClassVar[tuple[str, ...]] = (
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -176,7 +176,7 @@ class DHCPv6ReservationSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields: ClassVar[tuple[str, ...]] = ("id", "url", "display", "duid", "ip_address")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "duid", "ip_address")
 
 
 class DHCPv6PDPoolSerializer(NetBoxModelSerializer):
@@ -187,7 +187,7 @@ class DHCPv6PDPoolSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DHCPv6PDPool
-        fields: ClassVar[tuple[str, ...]] = (
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -201,7 +201,7 @@ class DHCPv6PDPoolSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields: ClassVar[tuple[str, ...]] = ("id", "url", "display", "prefix", "delegated_len")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "prefix", "delegated_len")
 
 
 class DHCPv6PeerSerializer(NetBoxModelSerializer):
@@ -211,11 +211,11 @@ class DHCPv6PeerSerializer(NetBoxModelSerializer):
     device: DeviceSerializer = DeviceSerializer(nested=True)
     # The HyperlinkedIdentityField above already owns the serializer's `url`, so the
     # model's own `url` (the peer control-channel) is exposed under `peer_url`.
-    peer_url = serializers.CharField(source="url", max_length=255)
+    peer_url: Any = serializers.CharField(source="url", max_length=255)
 
     class Meta:
         model = DHCPv6Peer
-        fields: ClassVar[tuple[str, ...]] = (
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -228,4 +228,4 @@ class DHCPv6PeerSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields: ClassVar[tuple[str, ...]] = ("id", "url", "display", "device", "name")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "device", "name")
