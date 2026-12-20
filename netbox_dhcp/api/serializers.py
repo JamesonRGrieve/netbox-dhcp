@@ -20,7 +20,9 @@ from ..models import (
 
 
 class DHCPScopeSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_dhcp-api:dhcpscope-detail")
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_dhcp-api:dhcpscope-detail"
+    )
     device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
@@ -52,7 +54,9 @@ class DHCPScopeSerializer(NetBoxModelSerializer):
 
 
 class DHCPReservationSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_dhcp-api:dhcpreservation-detail")
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_dhcp-api:dhcpreservation-detail"
+    )
     scope: DHCPScopeSerializer = DHCPScopeSerializer(nested=True)
 
     class Meta:
@@ -75,7 +79,9 @@ class DHCPReservationSerializer(NetBoxModelSerializer):
 
 
 class DHCPOptionSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_dhcp-api:dhcpoption-detail")
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_dhcp-api:dhcpoption-detail"
+    )
     scope: DHCPScopeSerializer = DHCPScopeSerializer(nested=True)
 
     class Meta:
@@ -96,7 +102,9 @@ class DHCPOptionSerializer(NetBoxModelSerializer):
 
 
 class DHCPBootEntrySerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_dhcp-api:dhcpbootentry-detail")
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_dhcp-api:dhcpbootentry-detail"
+    )
     scope: DHCPScopeSerializer = DHCPScopeSerializer(nested=True)
 
     class Meta:
@@ -119,7 +127,9 @@ class DHCPBootEntrySerializer(NetBoxModelSerializer):
 
 
 class DHCPv6SubnetSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_dhcp-api:dhcpv6subnet-detail")
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_dhcp-api:dhcpv6subnet-detail"
+    )
     device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
@@ -145,7 +155,9 @@ class DHCPv6SubnetSerializer(NetBoxModelSerializer):
 
 
 class DHCPv6ReservationSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_dhcp-api:dhcpv6reservation-detail")
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_dhcp-api:dhcpv6reservation-detail"
+    )
     subnet: DHCPv6SubnetSerializer = DHCPv6SubnetSerializer(nested=True)
 
     class Meta:
@@ -168,7 +180,9 @@ class DHCPv6ReservationSerializer(NetBoxModelSerializer):
 
 
 class DHCPv6PDPoolSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_dhcp-api:dhcpv6pdpool-detail")
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_dhcp-api:dhcpv6pdpool-detail"
+    )
     subnet: DHCPv6SubnetSerializer = DHCPv6SubnetSerializer(nested=True)
 
     class Meta:
@@ -191,7 +205,9 @@ class DHCPv6PDPoolSerializer(NetBoxModelSerializer):
 
 
 class DHCPv6PeerSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_dhcp-api:dhcpv6peer-detail")
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_dhcp-api:dhcpv6peer-detail"
+    )
     device: DeviceSerializer = DeviceSerializer(nested=True)
     # The HyperlinkedIdentityField above already owns the serializer's `url`, so the
     # model's own `url` (the peer control-channel) is exposed under `peer_url`.

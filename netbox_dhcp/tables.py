@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Any
 
 import django_tables2 as tables
@@ -27,7 +28,7 @@ class DHCPScopeTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DHCPScope
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "device",
@@ -48,7 +49,7 @@ class DHCPScopeTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("device", "name", "interface_name", "range_start", "range_end", "enabled")
+        default_columns: Sequence[str] = ("device", "name", "interface_name", "range_start", "range_end", "enabled")
 
 
 class DHCPReservationTable(NetBoxTable):
@@ -58,7 +59,7 @@ class DHCPReservationTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DHCPReservation
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "scope",
@@ -70,7 +71,7 @@ class DHCPReservationTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("scope", "mac_address", "ip_address", "hostname")
+        default_columns: Sequence[str] = ("scope", "mac_address", "ip_address", "hostname")
 
 
 class DHCPOptionTable(NetBoxTable):
@@ -79,8 +80,8 @@ class DHCPOptionTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DHCPOption
-        fields = ("pk", "id", "scope", "number", "value", "tags", "created", "last_updated")
-        default_columns = ("scope", "number", "value")
+        fields: Sequence[str] = ("pk", "id", "scope", "number", "value", "tags", "created", "last_updated")
+        default_columns: Sequence[str] = ("scope", "number", "value")
 
 
 class DHCPBootEntryTable(NetBoxTable):
@@ -89,7 +90,7 @@ class DHCPBootEntryTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DHCPBootEntry
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "scope",
@@ -101,7 +102,7 @@ class DHCPBootEntryTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("scope", "client_arch", "boot_file", "tftp_server")
+        default_columns: Sequence[str] = ("scope", "client_arch", "boot_file", "tftp_server")
 
 
 class DHCPv6SubnetTable(NetBoxTable):
@@ -112,7 +113,7 @@ class DHCPv6SubnetTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DHCPv6Subnet
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "device",
@@ -127,7 +128,7 @@ class DHCPv6SubnetTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("device", "name", "prefix", "interface_name", "enabled")
+        default_columns: Sequence[str] = ("device", "name", "prefix", "interface_name", "enabled")
 
 
 class DHCPv6ReservationTable(NetBoxTable):
@@ -137,7 +138,7 @@ class DHCPv6ReservationTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DHCPv6Reservation
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "subnet",
@@ -149,7 +150,7 @@ class DHCPv6ReservationTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("subnet", "duid", "ip_address", "hostname")
+        default_columns: Sequence[str] = ("subnet", "duid", "ip_address", "hostname")
 
 
 class DHCPv6PDPoolTable(NetBoxTable):
@@ -158,7 +159,7 @@ class DHCPv6PDPoolTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DHCPv6PDPool
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "subnet",
@@ -170,7 +171,7 @@ class DHCPv6PDPoolTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("subnet", "prefix", "prefix_len", "delegated_len")
+        default_columns: Sequence[str] = ("subnet", "prefix", "prefix_len", "delegated_len")
 
 
 class DHCPv6PeerTable(NetBoxTable):
@@ -181,5 +182,5 @@ class DHCPv6PeerTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DHCPv6Peer
-        fields = ("pk", "id", "device", "name", "url", "role", "tags", "created", "last_updated")
-        default_columns = ("device", "name", "url", "role")
+        fields: Sequence[str] = ("pk", "id", "device", "name", "url", "role", "tags", "created", "last_updated")
+        default_columns: Sequence[str] = ("device", "name", "url", "role")

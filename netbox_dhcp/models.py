@@ -65,10 +65,10 @@ class DHCPScope(NetBoxModel):
             models.UniqueConstraint(fields=["device", "name"], name="netbox_dhcp_scope_unique_device_name"),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.device}: {self.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_dhcp:dhcpscope", args=[self.pk])
 
     def clean(self) -> None:
@@ -102,10 +102,10 @@ class DHCPReservation(NetBoxModel):
             models.UniqueConstraint(fields=["scope", "mac_address"], name="netbox_dhcp_reservation_unique_scope_mac"),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.mac_address} -> {self.ip_address}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_dhcp:dhcpreservation", args=[self.pk])
 
 
@@ -125,10 +125,10 @@ class DHCPOption(NetBoxModel):
             models.UniqueConstraint(fields=["scope", "number"], name="netbox_dhcp_option_unique_scope_number"),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"option {self.number}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_dhcp:dhcpoption", args=[self.pk])
 
 
@@ -166,10 +166,10 @@ class DHCPBootEntry(NetBoxModel):
             models.UniqueConstraint(fields=["scope", "client_arch"], name="netbox_dhcp_bootentry_unique_scope_arch"),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"arch {self.client_arch} -> {self.boot_file}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_dhcp:dhcpbootentry", args=[self.pk])
 
 
@@ -212,10 +212,10 @@ class DHCPv6Subnet(NetBoxModel):
             models.UniqueConstraint(fields=["device", "name"], name="netbox_dhcp_v6subnet_unique_device_name"),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.device}: {self.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_dhcp:dhcpv6subnet", args=[self.pk])
 
 
@@ -237,10 +237,10 @@ class DHCPv6Reservation(NetBoxModel):
             models.UniqueConstraint(fields=["subnet", "duid"], name="netbox_dhcp_v6reservation_unique_subnet_duid"),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.duid} -> {self.ip_address}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_dhcp:dhcpv6reservation", args=[self.pk])
 
 
@@ -265,10 +265,10 @@ class DHCPv6PDPool(NetBoxModel):
         ordering: ClassVar[list[str]] = ["subnet", "prefix"]
         verbose_name = "DHCPv6 PD Pool"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.prefix} ({self.delegated_len})"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_dhcp:dhcpv6pdpool", args=[self.pk])
 
 
@@ -294,8 +294,8 @@ class DHCPv6Peer(NetBoxModel):
             models.UniqueConstraint(fields=["device", "name"], name="netbox_dhcp_v6peer_unique_device_name"),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.device}: {self.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_dhcp:dhcpv6peer", args=[self.pk])

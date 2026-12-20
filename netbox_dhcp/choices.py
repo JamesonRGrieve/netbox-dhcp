@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Choice sets for the DHCP model."""
 
+from collections.abc import Sequence
+from typing import Any, ClassVar
+
 from utilities.choices import ChoiceSet
 
 
@@ -11,7 +14,7 @@ class DHCPBackendChoices(ChoiceSet):
     KEA = "kea"
     DNSMASQ = "dnsmasq"
     OTHER = "other"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (ISC, "ISC dhcpd"),
         (KEA, "Kea"),
         (DNSMASQ, "dnsmasq"),
@@ -26,7 +29,7 @@ class DHCPv6PeerRoleChoices(ChoiceSet):
     SECONDARY = "secondary"
     STANDBY = "standby"
     BACKUP = "backup"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (PRIMARY, "Primary"),
         (SECONDARY, "Secondary"),
         (STANDBY, "Standby"),

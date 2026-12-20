@@ -31,7 +31,7 @@ class DHCPScopeForm(NetBoxModelForm):
     device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
     prefix: Any = DynamicModelChoiceField(queryset=Prefix.objects.all(), required=False)
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("device", "name", "interface_name", "prefix", "enabled", name="Scope"),
         FieldSet("range_start", "range_end", "gateway", name="Pool"),
         FieldSet("dns_servers", "domain_name", "default_lease_time", "max_lease_time", "backend", name="Options"),
@@ -121,7 +121,7 @@ class DHCPv6SubnetForm(NetBoxModelForm):
     device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
     prefix: Any = DynamicModelChoiceField(queryset=Prefix.objects.all(), required=False)
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("device", "name", "prefix", "interface_name", "enabled", name="Subnet"),
         FieldSet("pools", name="Pools"),
         FieldSet("dns_servers", "domain_search", name="Options"),
