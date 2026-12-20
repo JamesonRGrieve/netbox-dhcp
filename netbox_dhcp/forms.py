@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from typing import Any
+
 from dcim.models import Device
 from django import forms
 from ipam.models import Prefix
@@ -25,7 +27,7 @@ from .models import (
 
 class DHCPScopeForm(NetBoxModelForm):
     device = DynamicModelChoiceField(queryset=Device.objects.all())
-    prefix = DynamicModelChoiceField(queryset=Prefix.objects.all(), required=False)
+    prefix: Any = DynamicModelChoiceField(queryset=Prefix.objects.all(), required=False)
 
     fieldsets = (
         FieldSet("device", "name", "interface_name", "prefix", "enabled", name="Scope"),
@@ -107,7 +109,7 @@ class DHCPBootEntryFilterForm(NetBoxModelFilterSetForm):
 
 class DHCPv6SubnetForm(NetBoxModelForm):
     device = DynamicModelChoiceField(queryset=Device.objects.all())
-    prefix = DynamicModelChoiceField(queryset=Prefix.objects.all(), required=False)
+    prefix: Any = DynamicModelChoiceField(queryset=Prefix.objects.all(), required=False)
 
     fieldsets = (
         FieldSet("device", "name", "prefix", "interface_name", "enabled", name="Subnet"),

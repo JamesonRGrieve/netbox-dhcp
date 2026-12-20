@@ -55,7 +55,7 @@ class DHCPScope(NetBoxModel):
     def get_absolute_url(self):
         return reverse("plugins:netbox_dhcp:dhcpscope", args=[self.pk])
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.range_start and self.range_end:
             try:
@@ -64,7 +64,7 @@ class DHCPScope(NetBoxModel):
                 return
             if start.version != end.version:
                 raise ValidationError({"range_end": "Range start and end must be the same IP version."})
-            if end < start:
+            if int(end) < int(start):
                 raise ValidationError({"range_end": "range_end must be greater than or equal to range_start."})
 
 

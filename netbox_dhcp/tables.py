@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from typing import Any
+
 import django_tables2 as tables
 from netbox.tables import NetBoxTable, columns
 
@@ -16,8 +18,8 @@ from .models import (
 
 class DHCPScopeTable(NetBoxTable):
     device = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
-    prefix = tables.Column(linkify=True)
+    name: Any = tables.Column(linkify=True)
+    prefix: Any = tables.Column(linkify=True)
     backend = columns.ChoiceFieldColumn()
     tags = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpscope_list")
 
@@ -102,8 +104,8 @@ class DHCPBootEntryTable(NetBoxTable):
 
 class DHCPv6SubnetTable(NetBoxTable):
     device = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
-    prefix = tables.Column(linkify=True)
+    name: Any = tables.Column(linkify=True)
+    prefix: Any = tables.Column(linkify=True)
     tags = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpv6subnet_list")
 
     class Meta(NetBoxTable.Meta):
@@ -171,7 +173,7 @@ class DHCPv6PDPoolTable(NetBoxTable):
 
 class DHCPv6PeerTable(NetBoxTable):
     device = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
+    name: Any = tables.Column(linkify=True)
     role = columns.ChoiceFieldColumn()
     tags = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpv6peer_list")
 
