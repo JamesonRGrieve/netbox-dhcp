@@ -1,18 +1,25 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Hand-authored migration (NetBox disables makemigrations in production). Verify with:
 #   python manage.py makemigrations netbox_dhcp --check --dry-run   (on a dev/ephemeral NetBox)
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import django.db.models.deletion
 import taggit.managers
 import utilities.json
 from django.db import migrations, models
 
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
+
 
 class Migration(migrations.Migration):
-    dependencies = [
+    dependencies: list[tuple[str, str]] = [
         ("netbox_dhcp", "0002_dhcpv6"),
         ("extras", "0001_initial"),
     ]
-    operations = [
+    operations: list[Operation] = [
         migrations.CreateModel(
             name="DHCPBootEntry",
             fields=[
