@@ -23,6 +23,7 @@ class DHCPScope(NetBoxModel):
         related_name="dhcp_scopes",
         help_text="The device serving this scope (the DHCP server).",
     )
+    device_id: int
     name: models.CharField[str] = models.CharField(
         max_length=128, help_text="Scope label (often the interface/subnet name)."
     )
@@ -182,6 +183,7 @@ class DHCPv6Subnet(NetBoxModel):
         related_name="dhcpv6_subnets",
         help_text="The device serving this v6 subnet (the DHCPv6 server).",
     )
+    device_id: int
     name: models.CharField[str] = models.CharField(
         max_length=100, help_text="Subnet label (often the interface/prefix name)."
     )
@@ -281,6 +283,7 @@ class DHCPv6Peer(NetBoxModel):
         related_name="dhcpv6_peers",
         help_text="The device this control-plane peer belongs to.",
     )
+    device_id: int
     name: models.CharField[str] = models.CharField(max_length=100)
     url: models.CharField[str] = models.CharField(max_length=255, help_text="Control-channel URL of the peer.")
     role: models.CharField[str] = models.CharField(

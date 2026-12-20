@@ -13,7 +13,7 @@ __version__ = "0.0.1"
 
 class NetBoxDHCPConfig(PluginConfig):
     name = "netbox_dhcp"
-    verbose_name = "DHCP"
+    verbose_name: str = "DHCP"
     description = "Native SoT for DHCP scopes, reservations, and options"
     version = __version__
     author = "Jameson"
