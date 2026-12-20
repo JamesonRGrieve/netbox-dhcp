@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from __future__ import annotations
+
 from typing import Any
 
 import django_tables2 as tables
@@ -17,11 +19,11 @@ from .models import (
 
 
 class DHCPScopeTable(NetBoxTable):
-    device = tables.Column(linkify=True)
+    device: tables.Column = tables.Column(linkify=True)
     name: Any = tables.Column(linkify=True)
     prefix: Any = tables.Column(linkify=True)
-    backend = columns.ChoiceFieldColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpscope_list")
+    backend: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpscope_list")
 
     class Meta(NetBoxTable.Meta):
         model = DHCPScope
@@ -50,9 +52,9 @@ class DHCPScopeTable(NetBoxTable):
 
 
 class DHCPReservationTable(NetBoxTable):
-    scope = tables.Column(linkify=True)
-    ip_address = tables.Column(linkify=False)
-    tags = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpreservation_list")
+    scope: tables.Column = tables.Column(linkify=True)
+    ip_address: tables.Column = tables.Column(linkify=False)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpreservation_list")
 
     class Meta(NetBoxTable.Meta):
         model = DHCPReservation
@@ -72,8 +74,8 @@ class DHCPReservationTable(NetBoxTable):
 
 
 class DHCPOptionTable(NetBoxTable):
-    scope = tables.Column(linkify=True)
-    tags = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpoption_list")
+    scope: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpoption_list")
 
     class Meta(NetBoxTable.Meta):
         model = DHCPOption
@@ -82,8 +84,8 @@ class DHCPOptionTable(NetBoxTable):
 
 
 class DHCPBootEntryTable(NetBoxTable):
-    scope = tables.Column(linkify=True)
-    tags = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpbootentry_list")
+    scope: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpbootentry_list")
 
     class Meta(NetBoxTable.Meta):
         model = DHCPBootEntry
@@ -103,10 +105,10 @@ class DHCPBootEntryTable(NetBoxTable):
 
 
 class DHCPv6SubnetTable(NetBoxTable):
-    device = tables.Column(linkify=True)
+    device: tables.Column = tables.Column(linkify=True)
     name: Any = tables.Column(linkify=True)
     prefix: Any = tables.Column(linkify=True)
-    tags = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpv6subnet_list")
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpv6subnet_list")
 
     class Meta(NetBoxTable.Meta):
         model = DHCPv6Subnet
@@ -129,9 +131,9 @@ class DHCPv6SubnetTable(NetBoxTable):
 
 
 class DHCPv6ReservationTable(NetBoxTable):
-    subnet = tables.Column(linkify=True)
-    ip_address = tables.Column(linkify=False)
-    tags = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpv6reservation_list")
+    subnet: tables.Column = tables.Column(linkify=True)
+    ip_address: tables.Column = tables.Column(linkify=False)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpv6reservation_list")
 
     class Meta(NetBoxTable.Meta):
         model = DHCPv6Reservation
@@ -151,8 +153,8 @@ class DHCPv6ReservationTable(NetBoxTable):
 
 
 class DHCPv6PDPoolTable(NetBoxTable):
-    subnet = tables.Column(linkify=True)
-    tags = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpv6pdpool_list")
+    subnet: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpv6pdpool_list")
 
     class Meta(NetBoxTable.Meta):
         model = DHCPv6PDPool
@@ -172,10 +174,10 @@ class DHCPv6PDPoolTable(NetBoxTable):
 
 
 class DHCPv6PeerTable(NetBoxTable):
-    device = tables.Column(linkify=True)
+    device: tables.Column = tables.Column(linkify=True)
     name: Any = tables.Column(linkify=True)
-    role = columns.ChoiceFieldColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpv6peer_list")
+    role: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_dhcp:dhcpv6peer_list")
 
     class Meta(NetBoxTable.Meta):
         model = DHCPv6Peer

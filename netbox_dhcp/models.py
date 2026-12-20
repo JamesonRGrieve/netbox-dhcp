@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """DHCP server model: a scope (pool) served by a device, its static reservations, and options."""
 
+from __future__ import annotations
+
 from ipaddress import ip_address
-from typing import ClassVar
+from typing import Any, ClassVar
 
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -15,17 +17,19 @@ from .choices import DHCPBackendChoices, DHCPv6PeerRoleChoices
 class DHCPScope(NetBoxModel):
     """A DHCP pool served by a device on one interface/subnet."""
 
-    device = models.ForeignKey(
+    device: models.ForeignKey[Any] = models.ForeignKey(
         "dcim.Device",
         on_delete=models.CASCADE,
         related_name="dhcp_scopes",
         help_text="The device serving this scope (the DHCP server).",
     )
-    name = models.CharField(max_length=128, help_text="Scope label (often the interface/subnet name).")
-    interface_name = models.CharField(
+    name: models.CharField[str] = models.CharField(
+        max_length=128, help_text="Scope label (often the interface/subnet name)."
+    )
+    interface_name: models.CharField[str] = models.CharField(
         max_length=128, blank=True, help_text="Server interface token (e.g. OPNsense HOME_HOSTS)."
     )
-    prefix = models.ForeignKey(
+    prefix: models.ForeignKey[Any | None] = models.ForeignKey(
         "ipam.Prefix",
         on_delete=models.SET_NULL,
         null=True,
@@ -33,21 +37,33 @@ class DHCPScope(NetBoxModel):
         related_name="dhcp_scopes",
         help_text="The subnet this scope serves.",
     )
-    range_start = models.GenericIPAddressField(help_text="First address of the pool.")
-    range_end = models.GenericIPAddressField(help_text="Last address of the pool.")
-    gateway = models.GenericIPAddressField(null=True, blank=True, help_text="Gateway offered to clients.")
-    dns_servers = models.CharField(max_length=255, blank=True, help_text="Comma-separated DNS servers.")
-    domain_name = models.CharField(max_length=255, blank=True)
-    default_lease_time = models.PositiveIntegerField(null=True, blank=True, help_text="Seconds.")
-    max_lease_time = models.PositiveIntegerField(null=True, blank=True, help_text="Seconds.")
-    backend = models.CharField(max_length=16, choices=DHCPBackendChoices, blank=True)
-    enabled = models.BooleanField(default=True)
-    description = models.CharField(max_length=200, blank=True)
+    range_start: models.GenericIPAddressField[str] = models.GenericIPAddressField(
+        help_text="First address of the pool."
+    )
+    range_end: models.GenericIPAddressField[str] = models.GenericIPAddressField(help_text="Last address of the pool.")
+    gateway: models.GenericIPAddressField[str | None] = models.GenericIPAddressField(
+        null=True, blank=True, help_text="Gateway offered to clients."
+    )
+    dns_servers: models.CharField[str] = models.CharField(
+        max_length=255, blank=True, help_text="Comma-separated DNS servers."
+    )
+    domain_name: models.CharField[str] = models.CharField(max_length=255, blank=True)
+    default_lease_time: models.PositiveIntegerField[int | None] = models.PositiveIntegerField(
+        null=True, blank=True, help_text="Seconds."
+    )
+    max_lease_time: models.PositiveIntegerField[int | None] = models.PositiveIntegerField(
+        null=True, blank=True, help_text="Seconds."
+    )
+    backend: models.CharField[str] = models.CharField(max_length=16, choices=DHCPBackendChoices, blank=True)
+    enabled: models.BooleanField[bool] = models.BooleanField(default=True)
+    description: models.CharField[str] = models.CharField(max_length=200, blank=True)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["device", "name"]
         verbose_name = "DHCP Scope"
-        constraints = (models.UniqueConstraint(fields=["device", "name"], name="netbox_dhcp_scope_unique_device_name"),)
+        constraints: ClassVar[tuple[models.UniqueConstraint, ...]] = (
+            models.UniqueConstraint(fields=["device", "name"], name="netbox_dhcp_scope_unique_device_name"),
+        )
 
     def __str__(self):
         return f"{self.device}: {self.name}"
@@ -71,16 +87,18 @@ class DHCPScope(NetBoxModel):
 class DHCPReservation(NetBoxModel):
     """A static MAC->IP reservation within a scope."""
 
-    scope = models.ForeignKey(DHCPScope, on_delete=models.CASCADE, related_name="reservations")
-    mac_address = models.CharField(max_length=17, help_text="Client MAC (aa:bb:cc:dd:ee:ff).")
-    ip_address = models.GenericIPAddressField()
-    hostname = models.CharField(max_length=128, blank=True)
-    description = models.CharField(max_length=200, blank=True)
+    scope: models.ForeignKey[DHCPScope] = models.ForeignKey(
+        DHCPScope, on_delete=models.CASCADE, related_name="reservations"
+    )
+    mac_address: models.CharField[str] = models.CharField(max_length=17, help_text="Client MAC (aa:bb:cc:dd:ee:ff).")
+    ip_address: models.GenericIPAddressField[str] = models.GenericIPAddressField()
+    hostname: models.CharField[str] = models.CharField(max_length=128, blank=True)
+    description: models.CharField[str] = models.CharField(max_length=200, blank=True)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["scope", "ip_address"]
         verbose_name = "DHCP Reservation"
-        constraints = (
+        constraints: ClassVar[tuple[models.UniqueConstraint, ...]] = (
             models.UniqueConstraint(fields=["scope", "mac_address"], name="netbox_dhcp_reservation_unique_scope_mac"),
         )
 
@@ -94,14 +112,16 @@ class DHCPReservation(NetBoxModel):
 class DHCPOption(NetBoxModel):
     """A DHCP option set on a scope (option number -> value)."""
 
-    scope = models.ForeignKey(DHCPScope, on_delete=models.CASCADE, related_name="options")
-    number = models.PositiveSmallIntegerField(help_text="DHCP option code (1-254).")
-    value = models.CharField(max_length=255)
+    scope: models.ForeignKey[DHCPScope] = models.ForeignKey(DHCPScope, on_delete=models.CASCADE, related_name="options")
+    number: models.PositiveSmallIntegerField[int] = models.PositiveSmallIntegerField(
+        help_text="DHCP option code (1-254)."
+    )
+    value: models.CharField[str] = models.CharField(max_length=255)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["scope", "number"]
         verbose_name = "DHCP Option"
-        constraints = (
+        constraints: ClassVar[tuple[models.UniqueConstraint, ...]] = (
             models.UniqueConstraint(fields=["scope", "number"], name="netbox_dhcp_option_unique_scope_number"),
         )
 
@@ -117,32 +137,32 @@ class DHCPBootEntry(NetBoxModel):
     boot file + TFTP server within a scope, so one subnet can serve BIOS,
     IA32-UEFI and x64-UEFI clients different loaders."""
 
-    scope = models.ForeignKey(
+    scope: models.ForeignKey[DHCPScope] = models.ForeignKey(
         DHCPScope,
         on_delete=models.CASCADE,
         related_name="boot_entries",
         help_text="The scope this boot entry applies to.",
     )
-    client_arch = models.PositiveSmallIntegerField(
+    client_arch: models.PositiveSmallIntegerField[int] = models.PositiveSmallIntegerField(
         help_text="DHCP option 93 client architecture: 0=BIOS x86, 6=IA32 UEFI, "
         "7=x64 UEFI (BC), 9=x86-64 UEFI, 11=ARM64 UEFI.",
     )
-    boot_file = models.CharField(
+    boot_file: models.CharField[str] = models.CharField(
         max_length=255,
         help_text="NBP filename served to this arch (e.g. netboot.xyz.kpxe, grubia32.efi, grubx64.efi).",
     )
-    tftp_server = models.CharField(
+    tftp_server: models.CharField[str] = models.CharField(
         max_length=255,
         blank=True,
         help_text="TFTP server IP/host for this arch (blank = scope default).",
     )
-    description = models.CharField(max_length=200, blank=True)
+    description: models.CharField[str] = models.CharField(max_length=200, blank=True)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["scope", "client_arch"]
         verbose_name = "DHCP Boot Entry"
         verbose_name_plural = "DHCP Boot Entries"
-        constraints = (
+        constraints: ClassVar[tuple[models.UniqueConstraint, ...]] = (
             models.UniqueConstraint(fields=["scope", "client_arch"], name="netbox_dhcp_bootentry_unique_scope_arch"),
         )
 
@@ -156,14 +176,16 @@ class DHCPBootEntry(NetBoxModel):
 class DHCPv6Subnet(NetBoxModel):
     """A DHCPv6 subnet served by a device on one interface/prefix (the v6 parent)."""
 
-    device = models.ForeignKey(
+    device: models.ForeignKey[Any] = models.ForeignKey(
         "dcim.Device",
         on_delete=models.CASCADE,
         related_name="dhcpv6_subnets",
         help_text="The device serving this v6 subnet (the DHCPv6 server).",
     )
-    name = models.CharField(max_length=100, help_text="Subnet label (often the interface/prefix name).")
-    prefix = models.ForeignKey(
+    name: models.CharField[str] = models.CharField(
+        max_length=100, help_text="Subnet label (often the interface/prefix name)."
+    )
+    prefix: models.ForeignKey[Any | None] = models.ForeignKey(
         "ipam.Prefix",
         on_delete=models.PROTECT,
         null=True,
@@ -171,18 +193,22 @@ class DHCPv6Subnet(NetBoxModel):
         related_name="+",
         help_text="The IPv6 prefix this subnet serves.",
     )
-    interface_name = models.CharField(
+    interface_name: models.CharField[str] = models.CharField(
         max_length=64, blank=True, help_text="Server interface token (e.g. OPNsense HOME_HOSTS)."
     )
-    pools = models.TextField(blank=True, help_text="One start-end range per line.")
-    dns_servers = models.CharField(max_length=255, blank=True, help_text="Comma-separated DNS servers.")
-    domain_search = models.CharField(max_length=255, blank=True, help_text="Comma-separated domain search list.")
-    enabled = models.BooleanField(default=True)
+    pools: models.TextField[str] = models.TextField(blank=True, help_text="One start-end range per line.")
+    dns_servers: models.CharField[str] = models.CharField(
+        max_length=255, blank=True, help_text="Comma-separated DNS servers."
+    )
+    domain_search: models.CharField[str] = models.CharField(
+        max_length=255, blank=True, help_text="Comma-separated domain search list."
+    )
+    enabled: models.BooleanField[bool] = models.BooleanField(default=True)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["device", "name"]
         verbose_name = "DHCPv6 Subnet"
-        constraints = (
+        constraints: ClassVar[tuple[models.UniqueConstraint, ...]] = (
             models.UniqueConstraint(fields=["device", "name"], name="netbox_dhcp_v6subnet_unique_device_name"),
         )
 
@@ -196,16 +222,18 @@ class DHCPv6Subnet(NetBoxModel):
 class DHCPv6Reservation(NetBoxModel):
     """A static DUID->IPv6 reservation within a v6 subnet."""
 
-    subnet = models.ForeignKey(DHCPv6Subnet, on_delete=models.CASCADE, related_name="reservations")
-    duid = models.CharField(max_length=130, help_text="Client DUID.")
-    ip_address = models.GenericIPAddressField(protocol="IPv6")
-    hostname = models.CharField(max_length=255, blank=True)
-    description = models.CharField(max_length=200, blank=True)
+    subnet: models.ForeignKey[DHCPv6Subnet] = models.ForeignKey(
+        DHCPv6Subnet, on_delete=models.CASCADE, related_name="reservations"
+    )
+    duid: models.CharField[str] = models.CharField(max_length=130, help_text="Client DUID.")
+    ip_address: models.GenericIPAddressField[str] = models.GenericIPAddressField(protocol="IPv6")
+    hostname: models.CharField[str] = models.CharField(max_length=255, blank=True)
+    description: models.CharField[str] = models.CharField(max_length=200, blank=True)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["subnet", "duid"]
         verbose_name = "DHCPv6 Reservation"
-        constraints = (
+        constraints: ClassVar[tuple[models.UniqueConstraint, ...]] = (
             models.UniqueConstraint(fields=["subnet", "duid"], name="netbox_dhcp_v6reservation_unique_subnet_duid"),
         )
 
@@ -219,11 +247,19 @@ class DHCPv6Reservation(NetBoxModel):
 class DHCPv6PDPool(NetBoxModel):
     """A prefix-delegation pool within a v6 subnet."""
 
-    subnet = models.ForeignKey(DHCPv6Subnet, on_delete=models.CASCADE, related_name="pd_pools")
-    prefix = models.CharField(max_length=64, help_text="Delegation pool prefix, e.g. fd00:92:d::/56.")
-    prefix_len = models.PositiveSmallIntegerField(help_text="Length of the delegation pool prefix.")
-    delegated_len = models.PositiveSmallIntegerField(help_text="Length of each delegated prefix.")
-    description = models.CharField(max_length=200, blank=True)
+    subnet: models.ForeignKey[DHCPv6Subnet] = models.ForeignKey(
+        DHCPv6Subnet, on_delete=models.CASCADE, related_name="pd_pools"
+    )
+    prefix: models.CharField[str] = models.CharField(
+        max_length=64, help_text="Delegation pool prefix, e.g. fd00:92:d::/56."
+    )
+    prefix_len: models.PositiveSmallIntegerField[int] = models.PositiveSmallIntegerField(
+        help_text="Length of the delegation pool prefix."
+    )
+    delegated_len: models.PositiveSmallIntegerField[int] = models.PositiveSmallIntegerField(
+        help_text="Length of each delegated prefix."
+    )
+    description: models.CharField[str] = models.CharField(max_length=200, blank=True)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["subnet", "prefix"]
@@ -239,20 +275,22 @@ class DHCPv6PDPool(NetBoxModel):
 class DHCPv6Peer(NetBoxModel):
     """A DHCPv6 HA control-plane peer for a device."""
 
-    device = models.ForeignKey(
+    device: models.ForeignKey[Any] = models.ForeignKey(
         "dcim.Device",
         on_delete=models.CASCADE,
         related_name="dhcpv6_peers",
         help_text="The device this control-plane peer belongs to.",
     )
-    name = models.CharField(max_length=100)
-    url = models.CharField(max_length=255, help_text="Control-channel URL of the peer.")
-    role = models.CharField(max_length=16, choices=DHCPv6PeerRoleChoices, default=DHCPv6PeerRoleChoices.PRIMARY)
+    name: models.CharField[str] = models.CharField(max_length=100)
+    url: models.CharField[str] = models.CharField(max_length=255, help_text="Control-channel URL of the peer.")
+    role: models.CharField[str] = models.CharField(
+        max_length=16, choices=DHCPv6PeerRoleChoices, default=DHCPv6PeerRoleChoices.PRIMARY
+    )
 
     class Meta:
         ordering: ClassVar[list[str]] = ["device", "name"]
         verbose_name = "DHCPv6 Peer"
-        constraints = (
+        constraints: ClassVar[tuple[models.UniqueConstraint, ...]] = (
             models.UniqueConstraint(fields=["device", "name"], name="netbox_dhcp_v6peer_unique_device_name"),
         )
 

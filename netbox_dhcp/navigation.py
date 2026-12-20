@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from __future__ import annotations
+
 from netbox.plugins import PluginMenu, PluginMenuButton, PluginMenuItem
 
 _scopes = PluginMenuItem(
@@ -42,7 +44,7 @@ _v6_peers = PluginMenuItem(
     buttons=[PluginMenuButton("plugins:netbox_dhcp:dhcpv6peer_add", "Add", "mdi mdi-plus-thick")],
 )
 
-menu = PluginMenu(
+menu: PluginMenu = PluginMenu(
     label="DHCP",
     groups=(
         ("DHCP", (_scopes, _reservations, _options, _boot_entries)),

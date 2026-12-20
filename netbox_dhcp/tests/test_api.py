@@ -31,7 +31,7 @@ class _CRUD(
     view_namespace = "plugins-api:netbox_dhcp"
 
     @classmethod
-    def setUpClass(cls):
+    def setUpClass(cls) -> None:
         if cls is _CRUD:
             raise unittest.SkipTest("abstract API test base")
         super().setUpClass()
@@ -43,7 +43,7 @@ class DHCPScopeAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         device = create_test_device("dhcp1")
         DHCPScope.objects.bulk_create(
             [
@@ -77,7 +77,7 @@ class DHCPReservationAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"hostname": "bulk"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         d = create_test_device("dhcp1")
         scope = DHCPScope.objects.create(device=d, name="A", range_start="192.168.5.10", range_end="192.168.5.250")
         DHCPReservation.objects.bulk_create(
@@ -100,7 +100,7 @@ class DHCPOptionAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"value": "bulk"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         d = create_test_device("dhcp1")
         scope = DHCPScope.objects.create(device=d, name="A", range_start="192.168.5.10", range_end="192.168.5.250")
         DHCPOption.objects.bulk_create(
@@ -123,7 +123,7 @@ class DHCPBootEntryAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"tftp_server": "10.0.0.9"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         d = create_test_device("dhcp1")
         scope = DHCPScope.objects.create(device=d, name="A", range_start="192.168.5.10", range_end="192.168.5.250")
         DHCPBootEntry.objects.bulk_create(
@@ -146,7 +146,7 @@ class DHCPv6SubnetAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         device = create_test_device("dhcp1")
         DHCPv6Subnet.objects.bulk_create(
             [
@@ -168,7 +168,7 @@ class DHCPv6ReservationAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"hostname": "bulk"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         d = create_test_device("dhcp1")
         subnet = DHCPv6Subnet.objects.create(device=d, name="A6")
         DHCPv6Reservation.objects.bulk_create(
@@ -191,7 +191,7 @@ class DHCPv6PDPoolAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"delegated_len": 60}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         d = create_test_device("dhcp1")
         subnet = DHCPv6Subnet.objects.create(device=d, name="A6")
         DHCPv6PDPool.objects.bulk_create(
@@ -214,7 +214,7 @@ class DHCPv6PeerAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"role": "backup"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         device = create_test_device("dhcp1")
         DHCPv6Peer.objects.bulk_create(
             [
