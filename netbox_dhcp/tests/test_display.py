@@ -6,8 +6,7 @@ from __future__ import annotations
 from importlib import import_module
 from typing import Any
 
-_test: Any = import_module("django.test")
-_TestCase: Any = _test.TestCase
+from django.test import TestCase
 
 
 def _viewer() -> Any:
@@ -15,7 +14,7 @@ def _viewer() -> Any:
     return users.User.objects.create_superuser("page-viewer", "viewer@example.com", "pass")
 
 
-class SubnetPoolsTest(_TestCase):
+class SubnetPoolsTest(TestCase):
     def test_pools(self) -> None:
         self.client.force_login(_viewer())
         testing: Any = import_module("utilities.testing")

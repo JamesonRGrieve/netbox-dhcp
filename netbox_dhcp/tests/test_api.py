@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """REST API CRUD tests against a real DB + real API client (no mocks)."""
 
+from __future__ import annotations
+
 import unittest
 from typing import Any, ClassVar
 
@@ -29,7 +31,7 @@ class _CRUD(
     # Plugin API views register under the `plugins-api:<app_label>-api` namespace; without this
     # override the test base reverses `<app_label>-api:…` (no `plugins-api` prefix) and every test
     # fails with NoReverseMatch. See utilities/testing/api.py.
-    view_namespace = "plugins-api:netbox_dhcp"
+    view_namespace: ClassVar[str] = "plugins-api:netbox_dhcp"
 
     @classmethod
     def setUpClass(cls) -> None:

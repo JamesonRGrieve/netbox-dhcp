@@ -6,10 +6,11 @@ from __future__ import annotations
 from importlib import import_module
 from typing import Any
 
+from django.test import SimpleTestCase
+
 _models: Any = import_module("netbox_dhcp.models")
-_TestCase: Any = import_module("django.test").SimpleTestCase
 
 
-class ModelNamesTest(_TestCase):
+class ModelNamesTest(SimpleTestCase):
     def test_plural(self) -> None:
         self.assertEqual(str(_models.DHCPBootEntry._meta.verbose_name_plural), "DHCP Boot Entries")
