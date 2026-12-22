@@ -19,7 +19,7 @@ class NetBoxDHCPConfig(PluginConfig):
     author = "Jameson"
     base_url = "dhcp"
     min_version = "4.6.0"
-    max_version = "4.6.99"
+    max_version = "4.7.99"
 
 
 config = NetBoxDHCPConfig
