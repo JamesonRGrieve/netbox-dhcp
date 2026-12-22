@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # netbox-dhcp
 
-A NetBox 4.6 plugin: a **native source of truth for DHCP server scopes, reservations, and options**.
+A NetBox 4.6 and 4.7 plugin: a **native source of truth for DHCP server scopes, reservations, and options**.
 NetBox core models addresses and ranges for *IPAM*, but has no model for **DHCP server config** —
 which interface serves which pool, static MAC→IP reservations, lease times, and per-scope options.
 This plugin fills that gap so a DHCP server (OPNsense ISC/Kea/dnsmasq, …) can be provisioned from
