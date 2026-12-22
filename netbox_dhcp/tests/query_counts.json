@@ -1,0 +1,10 @@
+{
+  "dhcpbootentry:api_list_objects": 14,
+  "dhcpoption:api_list_objects": 14,
+  "dhcpreservation:api_list_objects": 14,
+  "dhcpscope:api_list_objects": 13,
+  "dhcpv6pdpool:api_list_objects": 14,
+  "dhcpv6peer:api_list_objects": 13,
+  "dhcpv6reservation:api_list_objects": 14,
+  "dhcpv6subnet:api_list_objects": 13
+}
