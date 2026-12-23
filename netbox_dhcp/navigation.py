@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from netbox.plugins import PluginMenu, PluginMenuButton, PluginMenuItem
 
+from .menuperms import guarded
+
 _scopes = PluginMenuItem(
     link="plugins:netbox_dhcp:dhcpscope_list",
     link_text="Scopes",
@@ -52,3 +54,4 @@ menu: PluginMenu = PluginMenu(
     ),
     icon_class="mdi mdi-ip-network-outline",
 )
+menu = guarded(menu)
