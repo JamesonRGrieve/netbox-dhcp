@@ -71,7 +71,7 @@ class DHCPReservationTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("scope", "mac_address", "ip_address", "hostname")
+        default_columns: Sequence[str] = ("id", "scope", "mac_address", "ip_address", "hostname")
 
 
 class DHCPOptionTable(NetBoxTable):
@@ -81,7 +81,7 @@ class DHCPOptionTable(NetBoxTable):
     class Meta(NetBoxTable.Meta):
         model = DHCPOption
         fields: Sequence[str] = ("pk", "id", "scope", "number", "value", "tags", "created", "last_updated")
-        default_columns: Sequence[str] = ("scope", "number", "value")
+        default_columns: Sequence[str] = ("id", "scope", "number", "value")
 
 
 class DHCPBootEntryTable(NetBoxTable):
@@ -102,7 +102,7 @@ class DHCPBootEntryTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("scope", "client_arch", "boot_file", "tftp_server")
+        default_columns: Sequence[str] = ("id", "scope", "client_arch", "boot_file", "tftp_server")
 
 
 class DHCPv6SubnetTable(NetBoxTable):
@@ -150,7 +150,7 @@ class DHCPv6ReservationTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("subnet", "duid", "ip_address", "hostname")
+        default_columns: Sequence[str] = ("id", "subnet", "duid", "ip_address", "hostname")
 
 
 class DHCPv6PDPoolTable(NetBoxTable):
@@ -171,7 +171,7 @@ class DHCPv6PDPoolTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("subnet", "prefix", "prefix_len", "delegated_len")
+        default_columns: Sequence[str] = ("id", "subnet", "prefix", "prefix_len", "delegated_len")
 
 
 class DHCPv6PeerTable(NetBoxTable):
